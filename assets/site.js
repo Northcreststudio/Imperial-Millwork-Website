@@ -393,6 +393,13 @@ if (gal) (function () {
     img.src = p.src;
     lbCap.textContent = p.cap; lbCount.textContent = (cur + 1) + ' / ' + visible.length;
   }
+  // Open one photo by its PHOTOS index (used by the home page's sideways strip)
+  window.imwOpenPhoto = function (i) {
+    if (visible.indexOf(list[i]) < 0) { state.cat = 'featured'; state.all = true; render(); }
+    show(visible.indexOf(list[i]));
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+    document.documentElement.classList.add('locked');
+  };
   gal.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     show(visible.indexOf(list[+b.dataset.i]));

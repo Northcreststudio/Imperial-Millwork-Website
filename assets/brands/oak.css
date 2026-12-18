@@ -1,0 +1,11 @@
+/* Brand option 1: Oak & Ink. Black, white and a warm oak-stone, light wide capitals. */
+:root {
+  --ink: #151513; --ink-2: #1e1e1b; --ink-line: #34342f; --on-ink: #f4f1eb; --on-ink-mut: #aeaba3;
+  --paper: #f6f3ee; --card: #fffdf9; --fg: #181816; --mut: #5d5a53; --line: #dcd5c9;
+  --oak: #c9ab7f; --oak-2: #e7dac6; --walnut: #6b4a2f;
+  --lake: #3d5847; --lake-2: #48675a;
+  --tape: #c08a52; --tape-2: #cc9963; --on-tape: #1a1208;
+  --stone: #cbbfad; --on-stone: #1a1915;
+  --display: "Jost", "Figtree", Arial, sans-serif;
+  --ed-w: 300; --ed-case: uppercase; --ed-track: .05em;
+}

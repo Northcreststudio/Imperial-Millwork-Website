@@ -10,3 +10,5 @@
 h1, h2 { letter-spacing: -.025em; }
 :root { --title-w: 700; --h-w: 700; --title-track: -0.03em; }
 :root { --title-m: 9.2vw; --title-t: 5.6vw; }
+/* Editorial home */
+:root { --stone: #b9c7c6; --on-stone: #11222a; --ed-w: 300; --ed-case: none; --ed-track: -0.01em; }

@@ -1,4 +1,4 @@
-// Brand options for the client. All three use the same Option A ("Shop Drawing") layout and content;
+// Brand options for the client. All three use the same editorial home layout and content;
 // only colours and heading type change. build.js writes options/<id>/, options/index.html and brand/index.html.
 // Real photos and facts only. Preview pages stay noindex.
 
@@ -7,34 +7,35 @@ const PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 const BRANDS = [
   {
-    id: 'shop', n: 1, name: 'Shop Drawing', path: '', ink: '#161917',
-    tag: 'Shop black and warm paper, with tape-measure orange for quotes and lake green for calls. Clean, light headings.',
-    from: 'Taken from the shop: tape measures, pencil lines and white oak.',
-    display: "'Figtree', sans-serif", dcss: 'font-weight:400;letter-spacing:-.015em',
-    fontNames: ['Figtree', 'Atkinson Hyperlegible Next'],
-    swatches: [['Shop black', '#161917', 'Header, dark sections'], ['Paper', '#f3eee4', 'Page background'], ['White oak', '#d6be96', 'Lines, details'], ['Walnut', '#6a4128', 'Small labels'], ['Lake green', '#1e5f57', 'Call button'], ['Tape orange', '#ee6b2f', 'Quote button']],
-    call: ['#1e5f57', '#fff'], quote: ['#ee6b2f', '#170b05'], bg: '#f3eee4', fg: '#161917', card: '#fffcf6', mut: '#5b605a',
+    id: 'oak', n: 1, name: 'Oak &amp; Ink', path: '', ink: '#151513', css: 'oak.css',
+    fonts: 'https://fonts.googleapis.com/css2?family=Jost:wght@200..600&display=swap',
+    tag: 'Black, white and warm oak-stone. Light, wide capitals and square edges, like a gallery.',
+    from: 'Taken from the work: white oak, black hardware and bright rooms.',
+    display: "'Jost', sans-serif", dcss: 'font-weight:300;text-transform:uppercase;letter-spacing:.05em',
+    fontNames: ['Jost, light capitals', 'Atkinson Hyperlegible Next'],
+    swatches: [['Ink', '#151513', 'Header, footer, buttons'], ['Paper', '#f6f3ee', 'Page background'], ['Oak stone', '#cbbfad', 'Services and slider panels'], ['Walnut', '#6b4a2f', 'Link hover'], ['Sage', '#3d5847', 'Call button'], ['Oak amber', '#c08a52', 'Quote button']],
+    call: ['#3d5847', '#fff'], quote: ['#c08a52', '#1a1208'], bg: '#f6f3ee', fg: '#181816', card: '#fffdf9', mut: '#5d5a53',
     photo: 'photos/t/kitchen-3.jpg', cardH: 'Kitchens &amp; cabinetry',
   },
   {
     id: 'lakeshore', n: 2, name: 'Lakeshore', path: 'options/lakeshore/', ink: '#11222a', css: 'lakeshore.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap',
-    tag: 'Deep lake blue and soft stone, with a sunlit gold for quotes. Rounder, friendlier headings.',
+    fonts: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap',
+    tag: 'Deep lake blue and misty stone, with sunlit gold for quotes. Light, rounded headings.',
     from: 'Taken from the lake-view photos: water, sky and evening light.',
-    display: "'Bricolage Grotesque', sans-serif", dcss: 'font-weight:800;letter-spacing:-.025em',
+    display: "'Bricolage Grotesque', sans-serif", dcss: 'font-weight:300;letter-spacing:-.01em',
     fontNames: ['Bricolage Grotesque', 'Atkinson Hyperlegible Next'],
-    swatches: [['Lake night', '#11222a', 'Header, dark sections'], ['Stone', '#f2f0ea', 'Page background'], ['White oak', '#d2b78c', 'Lines, details'], ['Cedar', '#7a5131', 'Small labels'], ['Lake blue', '#2b6c8a', 'Call button'], ['Sun gold', '#e2b04a', 'Quote button']],
+    swatches: [['Lake night', '#11222a', 'Header, dark sections'], ['Stone', '#f2f0ea', 'Page background'], ['White oak', '#d2b78c', 'Lines, details'], ['Lake mist', '#b9c7c6', 'Services and slider panels'], ['Lake blue', '#2b6c8a', 'Call button'], ['Sun gold', '#e2b04a', 'Quote button']],
     call: ['#2b6c8a', '#fff'], quote: ['#e2b04a', '#1c1405'], bg: '#f2f0ea', fg: '#14212a', card: '#fbfaf6', mut: '#56636a',
     photo: 'photos/t/lake-1.jpg', cardH: 'Entertainment areas',
   },
   {
     id: 'walnut', n: 3, name: 'Walnut', path: 'options/walnut/', ink: '#1b1410', css: 'walnut.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap',
-    tag: 'Dark walnut and warm linen, with copper for quotes and forest green for calls. Tall, narrow capitals like a sign.',
+    fonts: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap',
+    tag: 'Dark walnut and warm linen, with copper for quotes and forest green for calls. Tall, thin capitals.',
     from: 'Taken from the wood: walnut, white oak and copper hardware.',
-    display: "'Archivo', sans-serif", dcss: 'font-weight:800;font-stretch:72%;text-transform:uppercase',
+    display: "'Archivo', sans-serif", dcss: 'font-weight:300;font-stretch:70%;text-transform:uppercase;letter-spacing:.03em',
     fontNames: ['Archivo, narrow capitals', 'Atkinson Hyperlegible Next'],
-    swatches: [['Walnut', '#1b1410', 'Header, dark sections'], ['Linen', '#efe7da', 'Page background'], ['White oak', '#d8b98a', 'Lines, details'], ['Chestnut', '#8a5332', 'Small labels'], ['Forest green', '#2f5d46', 'Call button'], ['Copper', '#a9592f', 'Quote button']],
+    swatches: [['Walnut', '#1b1410', 'Header, dark sections'], ['Linen', '#efe7da', 'Page background'], ['White oak', '#d8b98a', 'Lines, details'], ['Walnut stone', '#b8a084', 'Services and slider panels'], ['Forest green', '#2f5d46', 'Call button'], ['Copper', '#a9592f', 'Quote button']],
     call: ['#2f5d46', '#fff'], quote: ['#a9592f', '#fff'], bg: '#efe7da', fg: '#1d1612', card: '#fbf6ee', mut: '#64574c',
     photo: 'photos/t/beams-2.jpg', cardH: 'Ceiling details &amp; beams',
   },
@@ -68,7 +69,7 @@ function brand() {
 <title>Brand options | Imperial Custom Millwork</title><meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="${root}assets/taste/font.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Jost:wght@200..600&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e8e5df;color:#1a1d1b;font:400 17px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:hidden}img{max-width:100%;display:block}p,h1,h2{margin:0}
 .wrap{max-width:1120px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left))}
@@ -83,17 +84,17 @@ header{background:#161917;color:#f3efe7;padding:34px 0 38px}header h1{font:800 c
 .logos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lg{border-radius:12px;display:grid;place-items:center;padding:20px;aspect-ratio:4/3}.lg img{max-height:100px;width:auto}.dk{background:var(--ink)}.lt{background:#fff}
 .pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pal div{display:grid;gap:3px;min-width:0}.pal i{display:block;height:56px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}.pal b{font-size:.92rem;line-height:1.2;margin-top:4px}.pal small{font-size:.8rem;color:var(--mut);line-height:1.35}
 .big{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1}.body{margin-top:14px;max-width:44ch}.fn{margin-top:10px;font-size:.9rem;color:var(--mut)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.b{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.45,.64,1)}.b:hover{transform:translateY(-3px)}.b svg{width:18px;height:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.b{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px;border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;font-weight:700;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.45,.64,1)}.b:hover{transform:translateY(-3px)}.b svg{width:18px;height:18px}
 .call{background:var(--call);color:var(--on-call)}.quote{background:var(--quote);color:var(--on-quote)}
 .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -26px rgba(0,0,0,.5)}.card .ph{aspect-ratio:16/10;overflow:hidden}.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.card:hover img{transform:scale(1.05)}.cardh{font-size:1.5rem;line-height:1.05;padding:16px 18px 18px}
-.go{display:inline-flex;margin-top:28px;min-height:52px;align-items:center;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.go{display:inline-flex;margin-top:28px;min-height:52px;align-items:center;padding:0 24px;border-radius:0;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
 .pick{text-align:center;padding:24px 0 64px}.pick p{margin-bottom:14px}.pick a{display:inline-flex;min-height:54px;align-items:center;padding:0 26px;border-radius:999px;background:#161917;color:#fff;text-decoration:none;font-weight:700}
 .rv{opacity:0;translate:0 30px;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;translate:0 0}
 @media(max-width:820px){.top,.grid{grid-template-columns:1fr}.top .shots{order:-1}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
 </style></head><body>
 <header><div class="wrap"><img src="${root}logo-light.png" alt="Imperial Custom Millwork" style="height:58px;margin-bottom:16px"><h1>Pick your colours</h1>
-<p>One website layout, three looks. Same photos and info, just different colours and heading styles. Open each one on your phone too.</p>
+<p>One website layout, three looks. Same photos and info, just different colours and heading fonts. Open each one on your phone too.</p>
 <nav class="jump" aria-label="Options">${BRANDS.map((b) => `<a href="#${b.id}">${b.n} · ${b.name}</a>`).join('')}</nav></div></header>
 <main class="wrap">${BRANDS.map(kit).join('\n')}
 <div class="pick"><p>Text Tommy 1, 2 or 3, plus anything you'd change.</p><a href="sms:">Text Tommy your pick</a></div></main>

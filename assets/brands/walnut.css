@@ -12,3 +12,5 @@ h3, .label { font-stretch: 85%; }
 .hero h1 { max-width: 19ch; }
 :root { --display: "Archivo", "Arial Narrow", Arial, sans-serif; --title-w: 800; --h-w: 800; --h-stretch: 72%; --h-case: uppercase; --h-track: 0; --title-track: 0; }
 :root { --title-m: 9.2vw; --title-t: 5.6vw; }
+/* Editorial home */
+:root { --stone: #b8a084; --on-stone: #1b1410; --ed-w: 300; --ed-case: uppercase; --ed-track: .03em; --ed-stretch: 70%; }

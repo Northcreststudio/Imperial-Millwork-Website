@@ -187,22 +187,46 @@ function write(rel, html) {
   console.log('wrote', rel, (html.length / 1024).toFixed(1) + ' KB');
 }
 
-/* ---------------- Home ---------------- */
+/* ---------------- Home (editorial layout) ---------------- */
+// Services as an accordion: number, name, plus. Open: short text, service page link, quote button.
+function edServices(root) {
+  return `<ol class="ed-svc" id="ed-svc">
+        ${CATS.map((c, i) => { const t = c.cover ? root + c.cover.replace('photos/', 'photos/t/') : '';
+          return `<li data-peek="${t}">
+          <h3><button type="button" aria-expanded="false" aria-controls="svc-${c.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${esc(c.name)}</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="ed-svc-a" id="svc-${c.id}"><div><p>${c.text}</p><p class="ed-svc-links"><a class="ed-link" href="${root}services/${c.slug}/">${esc(c.name)}</a><a class="ed-link" href="#contact" data-quote data-project="${c.id}" data-src="services">Quote this</a></p></div></div>
+        </li>`; }).join('\n        ')}
+      </ol>`;
+}
+// Featured photos for the sideways strip. Index matches PHOTOS so the lightbox can open the right one.
+function edStrip(root) {
+  return PHOTOS.map((p, i) => [p, i]).filter(([p]) => p[3]).map(([p, i], n) => {
+    const f = p[0].replace(/^\.\.\//, '');
+    const src = p[0].startsWith('../') ? root + f : root + 'photos/t/' + p[0];
+    return `<button type="button" class="ed-card" data-photo="${i}" aria-label="View photo: ${esc(p[2])}">
+          <span class="ed-card-img"><img src="${src}" alt="" loading="lazy" width="640" height="640"></span>
+          <span class="ed-card-t">${esc(p[2])}</span><span class="ed-card-n">${String(n + 1).padStart(2, '0')}</span>
+        </button>`;
+  }).join('\n        ');
+}
 function homePage(root, brand) {
   const home = fs.readFileSync(path.join(__dirname, 'src/home.html'), 'utf8')
     .replace(/(src|data-src|href)="(photos\/|logo-|services\/|assets\/)/g, `$1="${root}$2`)
     .replace(/((?:data-)?srcset)="([^"]*)"/g, (m, k, v) => `${k}="${v.replace(/(^|, )photos\//g, `$1${root}photos/`)}"`)
-    .replace('<ul class="svc-list" id="svc-list" data-stagger></ul>', svcList(root, CATS.map((c) => c.id)));
+    .replace('<!--ED-SERVICES-->', edServices(root))
+    .replace('<!--ED-STRIP-->', edStrip(root));
   const lake = photo(PHOTOS.find((p) => p[0] === 'lake-1.jpg'));
   return (head({ root, urlPath: '', preload: lake, brand,
     title: 'Imperial Custom Millwork | Custom Millwork, Okanagan BC',
     desc: 'Family-owned finishing carpentry and custom millwork in the Okanagan since 2003. Kitchens, built-ins, wine rooms, ceilings and more. Free quotes.',
     ld: [business(), SITE_URL ? { '@type': 'WebSite', name: 'Imperial Custom Millwork', url: SITE_URL + '/' } : null].filter(Boolean) })
     + header(root, true) + home + footer(root) + tail(root, true))
-    .replace('</head>', `<link rel="stylesheet" href="${root}assets/taste/home.css">\n</head>`)
-    .replace('</body>', `<script src="${root}assets/taste/transition.js" defer></script>\n</body>`);
+    .replace('<body class="has-hero"', '<body class="has-hero ed-page"')
+    .replace('</head>', `<link rel="stylesheet" href="${root}assets/editorial/home.css">\n</head>`)
+    .replace('</body>', `<script src="${root}assets/editorial/home.js" defer></script>\n</body>`);
 }
-write('index.html', homePage(''));
+const OPT = require('./src/options.js');
+write('index.html', homePage('', { ...OPT.BRANDS[0], banner: OPT.banner(OPT.BRANDS[0], '') }));
 
 /* ---------------- Services hub ---------------- */
 {
@@ -360,8 +384,7 @@ fs.copyFileSync(path.join(__dirname, 'src/data.js'), path.join(__dirname, 'asset
 console.log('wrote assets/data.js');
 
 /* ---------------- Brand options for the client (all on the Option A layout) ---------------- */
-const OPT = require('./src/options.js');
-for (const b of OPT.BRANDS.filter((x) => x.css)) {
+for (const b of OPT.BRANDS.filter((x) => x.css && x.path)) {
   write(`options/${b.id}/index.html`, homePage('../../', { ...b, banner: OPT.banner(b, '../../') }));
 }
 write('options/index.html', OPT.index());
