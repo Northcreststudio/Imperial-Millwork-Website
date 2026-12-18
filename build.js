@@ -13,6 +13,7 @@ const SITE_URL = '';
 const PREVIEW = true;
 
 const PHONE = '403-860-5069', TEL = 'tel:+14038605069', EMAIL = 'imperialfinishingltd@hotmail.com';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap';
 const part = (n) => fs.readFileSync(path.join(__dirname, 'src/partials', n), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -21,7 +22,8 @@ const byId = Object.fromEntries(CATS.map((c) => [c.id, c]));
 const photo = (p) => { const f = p[0].replace('../', ''); return { full: p[0].startsWith('../') ? f : 'photos/' + f, thumb: 'photos/t/' + f, cap: p[2], cat: p[1] }; };
 const coverPhoto = (c) => { const f = c.cover && c.cover.replace('photos/', ''); const p = PHOTOS.find((x) => x[0] === f); return p ? photo(p) : null; };
 const PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-phone"/></svg>';
-const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 function business() {
   const b = {
@@ -34,12 +36,11 @@ function business() {
     foundingDate: '2003',
     areaServed: { '@type': 'Place', name: 'Okanagan, British Columbia' },
     knowsAbout: CATS.map((c) => c.name),
-    slogan: 'You dream it, we build it.',
   };
   if (SITE_URL) { b.url = SITE_URL + '/'; b.logo = SITE_URL + '/logo-dark.png'; b.image = SITE_URL + '/photos/lake-1.jpg'; }
   return b;
 }
-function jsonld(graph) { return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) + '</script>'; }
+const jsonld = (graph) => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) + '</script>';
 
 function head({ root, title, desc, urlPath, preload, ld }) {
   return `<!doctype html>
@@ -56,20 +57,20 @@ ${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${urlPath}">\n<meta proper
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 ${SITE_URL && preload ? `<meta property="og:image" content="${SITE_URL}/${preload.full}">` : ''}
-<meta name="theme-color" content="#14171a">
+<meta name="theme-color" content="#161917">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${root}logo-dark.png">
-${preload ? `<link rel="preload" as="image" href="${root}${preload.thumb}" imagesrcset="${root}${preload.thumb} 640w, ${root}${preload.full} 1206w" imagesizes="(max-width: 900px) 100vw, 560px" fetchpriority="high">` : ''}
+${preload ? `<link rel="preload" as="image" href="${root}${preload.thumb}" imagesrcset="${root}${preload.thumb} 640w, ${root}${preload.full} 1206w" imagesizes="100vw" fetchpriority="high">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${root}assets/site.css">
 <script>document.documentElement.classList.add('js');</script>
 ${jsonld(ld)}
 </head>
-<body data-root="${root}">
+<body class="has-hero" data-root="${root}">
 <a class="skip" href="#main">Skip to content</a>
-${PREVIEW ? '<div class="preview">Website preview prepared for <b>Cathy Robertson</b> · <b>Imperial Custom Millwork Ltd.</b></div>' : ''}
+${PREVIEW ? '<div class="preview">Website preview for <b>Imperial Custom Millwork Ltd.</b></div>' : ''}
 `.replace(/\n{2,}/g, '\n');
 }
 
@@ -77,7 +78,7 @@ function header(root, home) {
   const h = (a) => (home ? '#' + a : root + '#' + a);
   return `<div class="topbar band">
   <div class="wrap">
-    <span>Family-owned · Serving the Okanagan</span>
+    <span>Family-owned since 2003 · Serving the Okanagan</span>
     <a href="${TEL}">${PHONE}</a>
     <a href="mailto:${EMAIL}">${EMAIL}</a>
   </div>
@@ -95,7 +96,7 @@ function header(root, home) {
       <a href="${h('faq')}">FAQ</a>
     </nav>
     <a class="hdr-phone" href="${TEL}">${PHONE_SVG}${PHONE}</a>
-    <a class="btn btn-primary" href="${h('contact')}" data-quote data-src="header" data-magnet>Get a Free Quote</a>
+    <a class="btn btn-quote" href="${h('contact')}" data-quote data-src="header" data-magnet>Free quote</a>
     <a class="hdr-call" href="${TEL}" aria-label="Call ${PHONE}">${PHONE_SVG}Call</a>
   </div>
   <div class="progress" id="progress"></div>
@@ -109,10 +110,12 @@ function footer(root) {
   <div class="wrap foot">
     <div>
       <img src="${root}logo-light.png" width="648" height="502" alt="Imperial Custom Millwork" loading="lazy">
-      Imperial Custom Millwork Ltd. · Serving the Okanagan<br>
-      <a href="${TEL}">${PHONE}</a> · <a href="mailto:${EMAIL}" style="overflow-wrap:anywhere">${EMAIL}</a>
+      <p class="foot-h">Imperial Custom Millwork Ltd.</p>
+      <p>Family-owned since 2003 · Serving the Okanagan</p>
+      <p style="margin-top:10px"><a href="${TEL}">${PHONE}</a><br><a href="mailto:${EMAIL}" style="overflow-wrap:anywhere">${EMAIL}</a></p>
     </div>
     <nav class="svcs" aria-label="Services"><p class="foot-h">Services</p><ul>${links}</ul></nav>
+    <div class="foot-big"><span>Free quotes · Design meetings · 1-year warranty</span><span>&copy; Imperial Custom Millwork Ltd.</span></div>
   </div>
 </footer>
 `;
@@ -121,46 +124,56 @@ function footer(root) {
 function tail(root, withLightbox) {
   const fill = (s) => s.replace(/\{\{ROOT\}\}/g, root);
   return [fill(part('dock.html')), part('callbar.html'), part('wizard.html'), withLightbox ? part('lightbox.html') : '', part('sprite.html'),
+    '<div class="cursor" aria-hidden="true"><span></span></div>',
     `<script src="${root}assets/data.js"></script>\n<script src="${root}assets/site.js"></script>\n</body>\n</html>\n`].join('\n');
 }
 
-const MOULDING = `<div class="moulding" aria-hidden="true" data-io>
-    <svg viewBox="0 0 1200 26" preserveAspectRatio="none">
-      <rect x="0" y="0" width="1200" height="5" fill="#c7cdd3"/><rect x="0" y="5" width="1200" height="2" fill="#8f989f"/>
-      <rect x="0" y="7" width="1200" height="7" fill="#e3e7ea"/><rect x="0" y="14" width="1200" height="2" fill="#7d868e"/>
-      <rect x="0" y="16" width="1200" height="4" fill="#b8c0c7"/><rect x="0" y="20" width="1200" height="6" fill="#8b4a2b"/>
-    </svg>
-  </div>`;
+// Services as rows (server-rendered so crawlers see every link). Floating preview images are added by site.js.
+function svcList(root, ids) {
+  return `<ul class="svc-list" data-stagger data-svc-list>
+        ${ids.map((id, i) => { const c = byId[id]; const t = c.cover ? root + c.cover.replace('photos/', 'photos/t/') : '';
+          return `<li class="svc-row" data-reveal><a href="${root}services/${c.slug}/" data-preview="${t}">
+          <span class="n">${String(CATS.indexOf(c) + 1).padStart(2, '0')}</span>
+          ${t ? `<span class="th"><img src="${t}" alt="" loading="lazy" width="72" height="72"></span>` : '<span class="th none" aria-hidden="true">+</span>'}
+          <span class="t">${esc(c.name)}</span>
+          <span class="d">${c.text}</span>
+          <span class="go">${ARROW_SVG}</span>
+        </a></li>`; }).join('\n        ')}
+      </ul>`;
+}
 
 const STEPS = `<ol class="steps" id="steps" data-stagger>
-        <li data-reveal><span class="n">01</span><h3>Design meeting &amp; free quote</h3><p>We meet to talk through your vision, look at the space and take measurements. You get a free quote before anything is booked.</p></li>
-        <li data-reveal><span class="n">02</span><h3>Build</h3><p>Your cabinetry, millwork or feature piece is built to your design, whether it's a new build or a renovation.</p></li>
-        <li data-reveal><span class="n">03</span><h3>Install &amp; finish</h3><p>We install, fit and finish everything, from demo to completion. Every project is covered by our one-year warranty.</p></li>
+        <li data-reveal><span class="n">01</span><h3>Free design meeting</h3><p>We look at the space, measure, and talk through ideas. You get a free quote.</p></li>
+        <li data-reveal><span class="n">02</span><h3>We build it</h3><p>Built to your design and your room's exact measurements.</p></li>
+        <li data-reveal><span class="n">03</span><h3>We install it</h3><p>Fitted and finished, from demo to clean-up. Covered by a 1-year warranty.</p></li>
       </ol>`;
+const PROCESS = `<section class="dark grid-paper band" id="process" data-spot>
+    <div class="wrap">
+      <div class="head" style="margin-bottom:56px">
+        <p class="label" data-reveal>Process</p>
+        <h2 data-split>How a project works</h2>
+      </div>
+      ${STEPS}
+    </div>
+  </section>`;
 
 function ctaEnd(heading, lede, project, src) {
-  return `<section class="contact band cta-end" id="contact" data-spot data-cta-end>
+  return `<section class="dark band" id="contact" data-spot data-cta-end>
     <div class="wrap cta-end-in">
-      <p class="eyebrow" data-reveal>Free quote · Design meeting · One-year warranty</p>
-      <h2 data-reveal style="--d:80ms">${heading}</h2>
-      <p class="lede" data-reveal style="--d:160ms">${lede}</p>
-      <div class="cta-end-row" data-reveal style="--d:220ms">
+      <p class="label" data-reveal>Free quote · Design meeting · 1-year warranty</p>
+      <h2 data-split>${heading}</h2>
+      <p class="lede" data-reveal>${lede}</p>
+      <div class="cta-end-row" data-reveal style="--d:120ms">
         <a class="big-call" href="${TEL}"><span class="ic">${PHONE_SVG}</span><span><b>${PHONE}</b><small>Tap to call for a free quote</small></span></a>
-        <a class="btn btn-primary btn-xl" href="#contact" data-quote${project ? ` data-project="${project}"` : ''} data-src="${src}" data-magnet>Start my free quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-quote btn-xl" href="#contact" data-quote${project ? ` data-project="${project}"` : ''} data-src="${src}" data-magnet>Start my free quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>`;
 }
 
-function card(c, root) {
-  const t = c.cover ? `<a class="ph" href="${root}services/${c.slug}/" tabindex="-1" aria-hidden="true"><img src="${root}${c.cover.replace('photos/', 'photos/t/')}" alt="" loading="lazy" width="640" height="480"></a>` : '';
-  return `<article class="svc${c.cover ? '' : ' noimg'}" data-reveal data-tilt>${t}<div class="body"><h3><a href="${root}services/${c.slug}/">${esc(c.name)}</a></h3><p>${c.text}</p>
-      <div class="acts"><a class="more-link" href="${root}services/${c.slug}/">Learn more</a><button class="q" type="button" data-quote data-project="${c.id}" data-src="related">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></button></div></div></article>`;
-}
-
 function crumbs(root, trail) {
   const items = [{ name: 'Home', href: root || './' }].concat(trail);
-  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map((t, i) => i === items.length - 1
+  return `<nav class="crumbs" aria-label="Breadcrumb" data-reveal><ol>${items.map((t, i) => i === items.length - 1
     ? `<li aria-current="page">${esc(t.name)}</li>` : `<li><a href="${t.href}">${esc(t.name)}</a></li>`).join('')}</ol></nav>`;
 }
 function crumbLd(trail) {
@@ -179,11 +192,12 @@ function write(rel, html) {
 /* ---------------- Home ---------------- */
 {
   const root = '';
-  const home = fs.readFileSync(path.join(__dirname, 'src/home.html'), 'utf8');
+  const home = fs.readFileSync(path.join(__dirname, 'src/home.html'), 'utf8')
+    .replace('<ul class="svc-list" id="svc-list" data-stagger></ul>', svcList(root, CATS.map((c) => c.id)));
   const lake = photo(PHOTOS.find((p) => p[0] === 'lake-1.jpg'));
   write('index.html', head({ root, urlPath: '', preload: lake,
     title: 'Imperial Custom Millwork | Custom Millwork, Okanagan BC',
-    desc: 'Imperial Custom Millwork Ltd. is a family-owned finishing carpentry and custom millwork company serving the Okanagan, with over 30 years of experience. Free quotes.',
+    desc: 'Family-owned finishing carpentry and custom millwork in the Okanagan since 2003. Kitchens, built-ins, wine rooms, ceilings and more. Free quotes.',
     ld: [business(), SITE_URL ? { '@type': 'WebSite', name: 'Imperial Custom Millwork', url: SITE_URL + '/' } : null].filter(Boolean) })
     + header(root, true) + home + footer(root) + tail(root, true));
 }
@@ -195,41 +209,32 @@ function write(rel, html) {
     '@type': 'ItemList', name: 'Custom millwork services',
     itemListElement: CATS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(SITE_URL ? { url: `${SITE_URL}/services/${c.slug}/` } : {}) })),
   }, crumbLd([{ name: 'Services', url: '/services/' }])].filter(Boolean);
+  const hero = coverPhoto(byId.ceilings);
   const main = `<main id="main">
-  <section class="hero page-hero band" data-spot data-hero>
-    <div class="wrap page-hero-in">
+  <section class="hero short band" data-spot data-hero>
+    <div class="hero-slides"><img class="on" src="${root}${hero.full}" srcset="${root}${hero.thumb} 640w, ${root}${hero.full} 1206w" sizes="100vw" width="1206" height="1206" alt="${esc(hero.cap)}" fetchpriority="high"></div>
+    <div class="wrap hero-in" data-hero-in>
       ${crumbs(root, [{ name: 'Services' }])}
-      <p class="eyebrow" data-reveal>What we do · The Okanagan</p>
-      <h1 data-split>Custom millwork <em>&amp; finishing carpentry</em></h1>
-      <p class="sub answer" data-reveal style="--d:450ms">Imperial Custom Millwork is a family-owned finishing carpentry and custom millwork company serving the Okanagan, with over 30 years of experience. We design, build and install kitchens and cabinetry, vanities, wine rooms, plank ceilings and beams, feature walls, media walls, built-in beds, closets and offices, on new builds and renovations.</p>
-      <div class="cta-row" data-reveal style="--d:550ms">
-        <a class="btn btn-call" href="${TEL}" data-magnet>${PHONE_SVG}Call ${PHONE}</a>
-        <a class="btn btn-primary" href="#contact" data-quote data-src="services-hero" data-magnet>Get a Free Quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <h1 data-split>Our <em>services</em></h1>
+      <p class="sub" data-reveal style="--d:400ms">Custom millwork and finishing carpentry for every room. New builds and renovations across the Okanagan.</p>
+      <div class="cta-row" data-reveal style="--d:520ms">
+        <a class="btn btn-call btn-xl" href="${TEL}" data-magnet>${PHONE_SVG}Call ${PHONE}</a>
+        <a class="btn btn-quote btn-xl" href="#contact" data-quote data-src="services-hero" data-magnet>Get a free quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
-  ${MOULDING}
+  <div class="ruler" aria-hidden="true" data-ruler></div>
   <section class="band">
     <div class="wrap">
-      <div class="svc-grid" data-stagger>
-        ${CATS.map((c) => card(c, root)).join('\n        ')}
-      </div>
-      <p class="note" style="margin-top:28px">Preview note: <span class="confirm">Confirm: does Imperial also do trim, baseboards, casings, crown moulding, wainscoting, interior doors, stairs, range hoods, mantels or floating shelves?</span> Each one confirmed gets its own page.</p>
+      ${svcList(root, CATS.map((c) => c.id))}
+      <p class="note" style="margin-top:28px">Preview note: <span class="confirm">Confirm: trim, baseboards, crown moulding, wainscoting, doors, stairs, range hoods, mantels or floating shelves?</span> Each yes gets its own page.</p>
     </div>
   </section>
-  <section class="process band" id="process" data-spot>
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow" data-reveal>How a project works</p>
-        <h2 data-reveal style="--d:80ms">From your idea to the final install</h2>
-      </div>
-      ${STEPS}
-    </div>
-  </section>
-  ${ctaEnd('Tell us about your project', 'The fastest way is a quick call. Or answer four short questions and we\'ll get back to you to set up a design meeting.', null, 'services-end')}
+  ${PROCESS}
+  ${ctaEnd('Tell us about <em>your project</em>', 'Fastest: call us. Or answer 4 quick questions and we\'ll get back to you.', null, 'services-end')}
 </main>
 `;
-  write('services/index.html', head({ root, urlPath: 'services/', preload: null,
+  write('services/index.html', head({ root, urlPath: 'services/', preload: hero,
     title: 'Millwork & Finishing Carpentry Services | Imperial Custom Millwork',
     desc: 'Custom kitchens, vanities, wine rooms, plank ceilings and beams, feature walls, media walls, built-in beds, closets and offices. Family-owned, 30+ years. Free quotes in the Okanagan.',
     ld }) + header(root, false) + main + footer(root) + tail(root, false));
@@ -244,10 +249,7 @@ for (const c of CATS) {
   const count = PHOTOS.filter((p) => p[1] === c.id).length;
   const faqLd = s.faqs.filter((f) => !/class="confirm"/.test(f.a));
   const ld = [business(), {
-    '@type': 'Service',
-    name: c.name,
-    serviceType: c.name,
-    description: strip(s.answer),
+    '@type': 'Service', name: c.name, serviceType: c.name, description: strip(s.answer),
     provider: { '@id': (SITE_URL || '') + '/#business' },
     areaServed: { '@type': 'Place', name: 'Okanagan, British Columbia' },
     ...(SITE_URL ? { url: `${SITE_URL}/services/${c.slug}/` } : {}),
@@ -255,76 +257,63 @@ for (const c of CATS) {
   }, faqLd.length ? { '@type': 'FAQPage', mainEntity: faqLd.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) } : null,
   crumbLd([{ name: 'Services', url: '/services/' }, { name: c.name, url: `/services/${c.slug}/` }])].filter(Boolean);
 
-  const heroMedia = cover ? `<div class="hero-media" data-speed="-0.05">
-        <figure class="hero-photo" data-tilt-photo>
-          <img src="${root}${cover.full}" srcset="${root}${cover.thumb} 640w, ${root}${cover.full} 1206w" sizes="(max-width: 900px) 100vw, 560px" width="1206" height="1206" alt="${esc(cover.cap)}" fetchpriority="high">
-          <span class="glare" aria-hidden="true"></span>
-          <figcaption>${esc(cover.cap)}</figcaption>
-        </figure>
-      </div>` : '';
-
   const main = `<main id="main">
-  <section class="hero band${cover ? '' : ' page-hero'}" data-spot data-hero>
-    <div class="wrap ${cover ? 'hero-grid' : 'page-hero-in'}">
-      <div class="hero-copy">
-        ${crumbs(root, [{ name: 'Services', href: root + 'services/' }, { name: c.name }])}
-        <p class="eyebrow" data-reveal>${esc(c.name)} · The Okanagan</p>
-        <h1 data-split>${s.h1}</h1>
-        <p class="sub answer" data-reveal style="--d:450ms">${s.answer}</p>
-        <div class="cta-row" data-reveal style="--d:550ms">
-          <a class="btn btn-call" href="${TEL}" data-magnet>${PHONE_SVG}Call ${PHONE}</a>
-          <a class="btn btn-primary" href="#contact" data-quote data-project="${c.id}" data-src="service-hero" data-magnet>Get a Free Quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
-        <ul class="assure" data-reveal style="--d:650ms">
-          <li>${CHECK_SVG}Free quotes</li><li>${CHECK_SVG}Design meetings</li><li>${CHECK_SVG}One-year warranty</li>
-        </ul>
+  <section class="hero short band${cover ? '' : ' plain'}" data-spot data-hero>
+    ${cover ? `<div class="hero-slides"><img class="on" src="${root}${cover.full}" srcset="${root}${cover.thumb} 640w, ${root}${cover.full} 1206w" sizes="100vw" width="1206" height="1206" alt="${esc(cover.cap)}" fetchpriority="high"></div>` : ''}
+    <div class="wrap hero-in" data-hero-in>
+      ${crumbs(root, [{ name: 'Services', href: root + 'services/' }, { name: c.name }])}
+      <h1 data-split>${s.h1}</h1>
+      <p class="sub answer" data-reveal style="--d:400ms">${s.answer}</p>
+      <div class="cta-row" data-reveal style="--d:520ms">
+        <a class="btn btn-call btn-xl" href="${TEL}" data-magnet>${PHONE_SVG}Call ${PHONE}</a>
+        <a class="btn btn-quote btn-xl" href="#contact" data-quote data-project="${c.id}" data-src="service-hero" data-magnet>Get a free quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
-      ${heroMedia}
+      ${cover ? `<div class="hero-meta" data-reveal style="--d:700ms" aria-hidden="true"><p class="cap">${esc(cover.cap)}</p></div>` : ''}
     </div>
   </section>
-  ${MOULDING}
+  <div class="ruler" aria-hidden="true" data-ruler></div>
 
   <section class="band">
     <div class="wrap split">
-      <div class="prose">
-        ${s.intro.map((p, i) => `<p data-reveal style="--d:${i * 80}ms">${p}</p>`).join('\n        ')}
-        <h2 data-reveal>What we build</h2>
+      <div style="display:grid;gap:22px">
+        <p class="label" data-reveal>What we build</p>
         <ul class="checks" data-stagger>
           ${s.builds.map((b) => `<li data-reveal>${CHECK_SVG}<span>${b}</span></li>`).join('\n          ')}
         </ul>
+        ${s.note ? `<p class="note">${s.note}</p>` : ''}
       </div>
-      <aside class="side-card" data-reveal="right">
-        <p class="eyebrow">Imperial Custom Millwork</p>
+      <aside class="side-card" data-reveal style="--d:120ms">
+        <h3>Free quote for your ${esc(NOUN[c.id])}</h3>
         <dl class="side-facts">
-          <div><dt>Established</dt><dd>2003</dd></div>
-          <div><dt>Experience</dt><dd>30+ years</dd></div>
+          <div><dt>Since</dt><dd>2003</dd></div>
+          <div><dt>Experience</dt><dd>30+ yrs</dd></div>
           <div><dt>Warranty</dt><dd>1 year</dd></div>
-          <div><dt>Serving</dt><dd>The Okanagan</dd></div>
+          <div><dt>Serving</dt><dd>Okanagan</dd></div>
         </dl>
         <a class="btn btn-call" href="${TEL}">${PHONE_SVG}Call ${PHONE}</a>
-        <a class="btn btn-primary" href="#contact" data-quote data-project="${c.id}" data-src="service-aside">Free quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <p class="side-fine">Family-owned and operated. We work with homeowners, builders and designers.</p>
+        <a class="btn btn-quote" href="#contact" data-quote data-project="${c.id}" data-src="service-aside">Get a free quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </aside>
     </div>
   </section>
 
   ${count ? `<section class="work band" id="work">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow" data-reveal>Our work</p>
-        <h2 data-reveal style="--d:80ms">${esc(c.name)}: recent projects</h2>
-        <p class="lede" data-reveal style="--d:160ms">${count} photo${count > 1 ? 's' : ''} of finished work across the Okanagan. Tap any photo to see it full size.</p>
+      <div class="head row">
+        <div style="display:grid;gap:14px">
+          <p class="label" data-reveal>Our work</p>
+          <h2 data-split>Recent projects</h2>
+        </div>
+        <p class="lede" data-reveal>${count} real photo${count > 1 ? 's' : ''}. Tap to see full size.</p>
       </div>
       <div class="gallery" id="gallery" data-cat="${c.id}"></div>
     </div>
   </section>` : ''}
-  ${s.note ? `<div class="band"><div class="wrap"><p class="note" style="margin-block:8px 0">${s.note}</p></div></div>` : ''}
 
   <section class="band">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow" data-reveal>Planning</p>
-        <h2 data-reveal style="--d:80ms">Things to decide at your design meeting</h2>
+        <p class="label" data-reveal>Planning</p>
+        <h2 data-split>Things to decide</h2>
       </div>
       <div class="decide-grid" data-stagger>
         ${s.decide.map((d, i) => `<article class="decide" data-reveal data-tilt><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${d.h}</h3><p>${d.p}</p></article>`).join('\n        ')}
@@ -332,21 +321,13 @@ for (const c of CATS) {
     </div>
   </section>
 
-  <section class="process band" id="process" data-spot>
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow" data-reveal>How a project works</p>
-        <h2 data-reveal style="--d:80ms">From your idea to the final install</h2>
-      </div>
-      ${STEPS}
-    </div>
-  </section>
+  ${PROCESS}
 
   <section class="band" id="faq">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow" data-reveal>FAQ</p>
-        <h2 data-reveal style="--d:80ms">${esc(c.name)}: common questions</h2>
+        <p class="label" data-reveal>FAQ</p>
+        <h2 data-split>Quick answers</h2>
       </div>
       <div class="faq" data-stagger>
         ${s.faqs.map((f, i) => `<details data-reveal${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><div class="a"><p>${f.a}</p></div></details>`).join('\n        ')}
@@ -354,20 +335,18 @@ for (const c of CATS) {
     </div>
   </section>
 
-  <section class="band related" style="padding-top:0">
+  <section class="band" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow" data-reveal>Related</p>
-        <h2 data-reveal style="--d:80ms">More we build</h2>
+        <p class="label" data-reveal>Related</p>
+        <h2 data-split>More we build</h2>
       </div>
-      <div class="svc-grid" data-stagger>
-        ${s.related.map((id) => card(byId[id], root)).join('\n        ')}
-      </div>
-      <p class="all-link"><a href="${root}services/">See all services <span aria-hidden="true">&rarr;</span></a></p>
+      ${svcList(root, s.related)}
+      <p class="all-link"><a href="${root}services/">See all services <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
-  ${ctaEnd(`Ready to talk about your ${esc(NOUN[c.id] || 'project')}?`, 'Call for a free quote, or answer four short questions and we\'ll get back to you to set up a design meeting.', c.id, 'service-end')}
+  ${ctaEnd(`Let's talk about your <em>${esc(NOUN[c.id])}</em>`, 'Call for a free quote, or answer 4 quick questions and we\'ll get back to you.', c.id, 'service-end')}
 </main>
 `;
   write(`services/${c.slug}/index.html`, head({ root, urlPath: `services/${c.slug}/`, preload: cover, title: s.metaTitle, desc: s.metaDesc, ld })
