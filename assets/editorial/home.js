@@ -75,7 +75,11 @@
   // Height = 100svh (CSS, stable when the phone toolbar hides) + the strip's overflow.
   // Only re-measured when the width changes, so the page never jumps mid-scroll.
   var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar'), black = $('.ed-work-black');
-  var pinned = !!(work && strip && !REDUCED);
+  // Browsers with scroll-driven CSS animations move the strip themselves, in step with the scroll
+  // (no JavaScript lag, smooth on iPhone and iPad). A touch device without them gets a plain swipe strip.
+  var SDA = !!(window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a'));
+  var pinned = !!(work && strip && !REDUCED && (SDA || FINE));
+  var jsDrive = pinned && !SDA;
   var dist = 0, lastW = 0;
   function size(force) {
     if (!pinned) return;
@@ -86,6 +90,7 @@
   }
   if (work && strip) {
     work.classList.toggle('pinned', pinned);
+    work.classList.toggle('sda', pinned && SDA);
     $$('.ed-card', strip).forEach(function (c) {
       c.addEventListener('click', function () { if (window.imwOpenPhoto) window.imwOpenPhoto(+c.dataset.photo); });
       // keyboard: bring a focused card into view by scrolling the page
@@ -112,7 +117,7 @@
   function measure() {
     var vh = window.innerHeight;
     if (!REDUCED) check();
-    if (pinned) tgt.p = dist ? Math.min(1, Math.max(0, -work.getBoundingClientRect().top / dist)) : 0;
+    if (jsDrive) tgt.p = dist ? Math.min(1, Math.max(0, -work.getBoundingClientRect().top / dist)) : 0;
     if (REDUCED) return;
     tgt.d = Math.min(window.scrollY, vh * 1.2);
     par.forEach(function (el, i) {
@@ -124,7 +129,7 @@
   function ease(c, t, k, eps) { var d = t - c; return Math.abs(d) < eps ? t : c + d * k; }
   function frame() {
     var moving = false;
-    if (pinned) {
+    if (jsDrive) {
       var np = ease(cur.p, tgt.p, TOUCH ? 0.3 : 0.14, 0.2 / (dist || 1));
       if (np !== cur.p || first) {
         cur.p = np; if (np !== tgt.p) moving = true;

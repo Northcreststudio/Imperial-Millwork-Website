@@ -109,6 +109,14 @@
 .ed-work-bar { position: relative; margin: 26px var(--ed-pad) 0; height: 1px; background: var(--line); max-width: 360px; }
 .ed-work-bar i { position: absolute; inset: 0; background: var(--fg); transform-origin: left; transform: scaleX(0); }
 .ed-work:not(.pinned) .ed-work-bar { display: none; }
+/* Scroll-driven version: runs in the browser's compositor, tied 1:1 to the scroll position */
+.ed-work.sda { view-timeline-name: --ed-work; }
+.ed-work.sda .ed-strip { animation: ed-strip linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
+.ed-work.sda .ed-work-bar i { animation: ed-bar linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
+.ed-work.sda .ed-work-black { animation: ed-black linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
+@keyframes ed-strip { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(var(--dist, 0px) * -1), 0, 0); } }
+@keyframes ed-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ed-black { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-18%, 0, 0); } }
 
 /* ---------- Browse by room (filterable gallery) ---------- */
 .ed-all { padding: clamp(70px, 9vw, 120px) var(--ed-pad); }
