@@ -89,8 +89,9 @@
 /* ---------- Sideways project strip ---------- */
 .ed-work { background: var(--white); }
 .ed-work-pin { position: relative; overflow: hidden; padding: clamp(60px, 8vw, 110px) 0 50px; }
+.ed-work.pinned { height: calc(100svh + var(--dist, 0px)); }
 .ed-work.pinned .ed-work-pin { position: sticky; top: 0; height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-block: 70px 40px; }
-.ed-work-black { position: absolute; top: 0; bottom: 0; right: 0; width: 28%; background: var(--ink); transform: translateX(calc(var(--p, 0) * -18%)); }
+.ed-work-black { position: absolute; top: 0; bottom: 0; right: 0; width: 28%; background: var(--ink); will-change: transform; }
 .ed-work h2 { position: relative; padding-left: var(--ed-pad); margin-bottom: clamp(18px, 3vh, 36px); }
 .ed-strip { position: relative; display: flex; gap: clamp(18px, 2.4vw, 34px); padding: 0 var(--ed-pad); will-change: transform; }
 .ed-work:not(.pinned) .ed-strip { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }

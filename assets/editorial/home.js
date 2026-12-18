@@ -72,13 +72,17 @@
   if (svcList && peekBox) svcList.addEventListener('pointerleave', function () { peekBox.classList.remove('on'); });
 
   /* ---------- Sideways project strip ---------- */
-  var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar');
+  // Height = 100svh (CSS, stable when the phone toolbar hides) + the strip's overflow.
+  // Only re-measured when the width changes, so the page never jumps mid-scroll.
+  var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar'), black = $('.ed-work-black');
   var pinned = !!(work && strip && !REDUCED);
-  var dist = 0;
-  function size() {
+  var dist = 0, lastW = 0;
+  function size(force) {
     if (!pinned) return;
+    if (force !== true && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
     dist = Math.max(0, strip.scrollWidth - strip.clientWidth);
-    work.style.height = (window.innerHeight + dist) + 'px';
+    work.style.setProperty('--dist', dist + 'px');
   }
   if (work && strip) {
     work.classList.toggle('pinned', pinned);
@@ -89,39 +93,68 @@
         if (!pinned) return;
         var target = c.offsetLeft - strip.clientWidth / 2 + c.offsetWidth / 2;
         var p = Math.min(1, Math.max(0, target / (dist || 1)));
-        window.scrollTo(0, work.offsetTop + p * dist);
+        window.scrollTo(0, work.getBoundingClientRect().top + window.scrollY + p * dist);
       });
     });
     window.addEventListener('resize', size);
-    window.addEventListener('load', size);
-    size();
+    window.addEventListener('load', function () { size(true); });
+    size(true);
   }
 
-  /* ---------- Scroll loop: strip, parallax, hero drift ---------- */
-  var par = $$('[data-ed-parallax]'), drift = $('[data-ed-drift]'), ticking = false;
-  function onScroll() {
-    ticking = false;
+  /* ---------- Motion loop ----------
+     Scroll only sets targets. One frame loop eases each moving picture toward its target,
+     so motion stays smooth even when scroll events arrive unevenly (touch momentum).
+     Phones and tablets skip the photo parallax and hero drift: steadier pictures. */
+  var TOUCH = !FINE;
+  var par = TOUCH ? [] : $$('[data-ed-parallax]'), drift = TOUCH ? null : $('[data-ed-drift]');
+  var cur = { p: 0, d: 0 }, tgt = { p: 0, d: 0 }, parCur = par.map(function () { return 0; }), parTgt = parCur.slice();
+  var running = false, first = true;
+  function measure() {
+    var vh = window.innerHeight;
     if (!REDUCED) check();
-    var vh = window.innerHeight, y = window.scrollY;
-    if (pinned) {
-      var r = work.getBoundingClientRect();
-      var p = dist ? Math.min(1, Math.max(0, -r.top / dist)) : 0;
-      strip.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
-      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-      work.style.setProperty('--p', p.toFixed(3));
-    }
+    if (pinned) tgt.p = dist ? Math.min(1, Math.max(0, -work.getBoundingClientRect().top / dist)) : 0;
     if (REDUCED) return;
-    if (drift && y < vh * 1.2) drift.style.transform = 'translate3d(0,' + (y * 0.25).toFixed(1) + 'px,0) scale(' + (1.06 - Math.min(y / vh, 1) * 0.06).toFixed(3) + ')';
-    par.forEach(function (el) {
+    tgt.d = Math.min(window.scrollY, vh * 1.2);
+    par.forEach(function (el, i) {
       var r = el.parentNode.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      var k = (r.top + r.height / 2 - vh / 2) / vh;
-      el.style.transform = 'translate3d(0,' + (k * -60).toFixed(1) + 'px,0) scale(1.15)';
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      parTgt[i] = ((r.top + r.height / 2 - vh / 2) / vh) * -50;
     });
   }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  function ease(c, t, k, eps) { var d = t - c; return Math.abs(d) < eps ? t : c + d * k; }
+  function frame() {
+    var moving = false;
+    if (pinned) {
+      var np = ease(cur.p, tgt.p, TOUCH ? 0.3 : 0.14, 0.2 / (dist || 1));
+      if (np !== cur.p || first) {
+        cur.p = np; if (np !== tgt.p) moving = true;
+        strip.style.transform = 'translate3d(' + (-cur.p * dist).toFixed(2) + 'px,0,0)';
+        if (bar) bar.style.transform = 'scaleX(' + cur.p.toFixed(4) + ')';
+        if (black) black.style.transform = 'translate3d(' + (-cur.p * 18).toFixed(2) + '%,0,0)';
+      }
+    }
+    if (drift) {
+      var nd = ease(cur.d, tgt.d, 0.16, 0.2);
+      if (nd !== cur.d || first) {
+        cur.d = nd; if (nd !== tgt.d) moving = true;
+        drift.style.transform = 'translate3d(0,' + (cur.d * 0.25).toFixed(2) + 'px,0) scale(' + (1.06 - Math.min(cur.d / window.innerHeight, 1) * 0.06).toFixed(4) + ')';
+      }
+    }
+    par.forEach(function (el, i) {
+      var n = ease(parCur[i], parTgt[i], 0.12, 0.1);
+      if (n !== parCur[i] || first) {
+        parCur[i] = n; if (n !== parTgt[i]) moving = true;
+        el.style.transform = 'translate3d(0,' + n.toFixed(2) + 'px,0) scale(1.15)';
+      }
+    });
+    first = false;
+    if (moving) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { measure(); if (!running) { running = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  measure(); cur.p = tgt.p; cur.d = tgt.d; parCur = parTgt.slice();
+  running = true; requestAnimationFrame(frame);
 
   /* ---------- Slider ---------- */
   var slider = $('#ed-slider'), count = $('#ed-count');
