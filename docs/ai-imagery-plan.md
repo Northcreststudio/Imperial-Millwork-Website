@@ -69,7 +69,7 @@ A before/after slider with **real** photos is the most persuasive thing on a con
 
 ---
 
-## Decisions needed from Tommy
-1. **OK to relax the "no AI images" rule** for uses 1, 2, 4 and 5 under these limits, and use 3 only in sales conversations?
-2. **Tool choice:** Higgsfield for motion is fine. Generative Fill (Adobe) is the safest choice for clean-up. Check current pricing before subscribing.
-3. **Ask Mike** to start the before/during/after photo routine on the next job.
+## Decisions (Tommy, December 18, 2026)
+1. **Approved:** AI images are fine under the limits above (uses 1, 2, 4 and 5 on the site; use 3 only in sales conversations). Still no fake befores or afters.
+2. **Tool choice:** Higgsfield for motion, Adobe Generative Fill for clean-up. Check current pricing before subscribing.
+3. **Mike's photos:** ask him to take before/during/after photos on the next job, but **don't rely on it.** The site must look complete with the current photos and AI-enhanced versions of them.
