@@ -1,0 +1,37 @@
+# Static site: pages are pre-built and committed (run `node build.js` locally after edits).
+[build]
+  publish = "."
+  command = ""
+
+# Keep working files off the public site
+[[redirects]]
+  from = "/src/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/docs/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/build.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+# Preview: keep search engines out at the server level too (remove at launch)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
