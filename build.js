@@ -356,3 +356,9 @@ for (const c of CATS) {
 /* ---------------- Browser data ---------------- */
 fs.copyFileSync(path.join(__dirname, 'src/data.js'), path.join(__dirname, 'assets/data.js'));
 console.log('wrote assets/data.js');
+
+/* ---------------- Design options for the client ---------------- */
+const OPT = require('./src/options.js');
+write('options/b/index.html', OPT.page('b'));
+write('options/c/index.html', OPT.page('c'));
+write('options/index.html', OPT.index());
