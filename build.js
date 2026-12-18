@@ -362,3 +362,4 @@ const OPT = require('./src/options.js');
 write('options/b/index.html', OPT.page('b'));
 write('options/c/index.html', OPT.page('c'));
 write('options/index.html', OPT.index());
+write('brand/index.html', OPT.brand());

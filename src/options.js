@@ -195,11 +195,79 @@ h1{font:800 clamp(2rem,5vw,3.4rem)/1.05 "Archivo",sans-serif;font-stretch:112%;l
 </style></head><body>
 <header><div class="wrap"><img src="../logo-light.png" alt="Imperial Custom Millwork"><h1>Pick a look for your new website</h1>
 <p>Three directions with the same content and your real photos. Open each one on your phone too. Tell Tommy which you like, or mix and match ("B's colours with A's layout").</p>
-<div class="how"><span>Same logo, photos and info in all 3</span><span>Works on phones</span><span>Call button always on screen</span></div></div></header>
+<div class="how"><span>Same logo, photos and info in all 3</span><span>Works on phones</span><span>Call button always on screen</span><a href="../brand/" style="color:#fff;font-weight:700">See the brand kits &rarr;</a></div></div></header>
 <main class="wrap">${['a', 'b', 'c'].map(card).join('\n')}</main>
 <section class="pick"><div class="wrap"><h2>Which one feels like Imperial?</h2><p>Text Tommy A, B or C, plus anything you'd change.</p><a href="sms:">Text Tommy your pick</a></div></section>
 <script>(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();</script>
 </body></html>`;
 }
 
-module.exports = { page, index };
+
+const KIT = {
+  a: { words: ['Bold', 'Crafted', 'Direct'], vars: '--bg:#f3eee4;--card:#fffcf6;--fg:#161917;--mut:#5b605a;--brand:#161917;--on-brand:#f3eee4;--accent:#ee6b2f;--on-accent:#170b05;--call:#1e5f57;--on-call:#fff;--display:"Archivo",sans-serif;--body:"Atkinson Hyperlegible Next",sans-serif;--dcss:800;--stretch:115%;--case:none;--radius:999px;--pr:10px;--track:-.015em',
+       roles: ['Text and dark sections', 'Page background', 'Wood accent, lines', 'Labels, details', 'Call button', 'Quote button'],
+       photo: 'photos/kitchen-3.jpg', card: ['Kitchens &amp; cabinetry', 'Shaker doors to fluted white-oak panels.'], note: 'Ruler ticks and dimension lines as details, grid-paper dark sections.' },
+  b: { words: ['Calm', 'Refined', 'Lakeside'], vars: '--bg:#f7f4ee;--card:#fff;--fg:#1c2226;--mut:#5d666b;--brand:#1d3a4a;--on-brand:#f7f4ee;--accent:#b0884f;--on-accent:#fff;--call:#1d3a4a;--on-call:#fff;--display:"Newsreader",serif;--body:"Hanken Grotesk",sans-serif;--dcss:500;--stretch:100%;--case:none;--radius:999px;--pr:18px;--track:-.02em',
+       roles: ['Page background', 'Headings, dark sections', 'Soft accent', 'Quote button, details', 'Call button', 'Body text'],
+       photo: 'photos/lake-1.jpg', card: ['Entertainment areas', 'Media walls and hidden pop-up TVs.'], note: 'Arch-shaped photos, italic serif for emphasis, lots of white space.' },
+  c: { words: ['Loud', 'Tough', 'No-nonsense'], vars: '--bg:#ece5d8;--card:#ece5d8;--fg:#0f0f0f;--mut:#4f4c47;--brand:#0f0f0f;--on-brand:#fff;--accent:#ffc62b;--on-accent:#0f0f0f;--call:#ffc62b;--on-call:#0f0f0f;--display:"Barlow Condensed",sans-serif;--body:"Barlow",sans-serif;--dcss:900;--stretch:100%;--case:uppercase;--radius:4px;--pr:0px;--track:0',
+       roles: ['Text, header, footer', 'Page background', 'Call button, highlights', 'Cards on dark', 'Wood accent', 'Lines, small text'],
+       photo: 'photos/beams-2.jpg', card: ['Ceiling details &amp; beams', 'Plank ceilings, timber trusses and beams.'], note: 'Thick black borders, hazard stripe, yellow highlighter on key words.' },
+};
+
+function brand() {
+  const root = '../';
+  const kit = (id) => {
+    const o = OPTIONS[id], k = KIT[id];
+    return `<section class="kit rv" id="${id}" style='${k.vars}'>
+  <div class="kh"><p class="k">Brand kit ${id.toUpperCase()}</p><h2 class="disp">${o.name}</h2><p class="words">${k.words.map((w) => `<span>${w}</span>`).join('')}</p><p class="t">${o.tag}</p></div>
+  <div class="row logos"><div class="lg dk"><img src="${root}logo-light.png" alt="Logo on dark"></div><div class="lg lt"><img src="${root}logo-dark.png" alt="Logo on light"></div></div>
+  <h3 class="sub">Colours</h3>
+  <div class="pal">${o.swatches.map(([n, c], i) => `<div><i style="background:${c}"></i><b>${n}</b><small>${c} · ${k.roles[i]}</small></div>`).join('')}</div>
+  <h3 class="sub">Type</h3>
+  <div class="type"><p class="disp big">Custom millwork in the Okanagan</p><p class="disp mid">Kitchens, built-ins &amp; ceilings</p><p class="body">Body text: Designed, built and installed by one family team. Free quotes and design meetings. 1-year warranty.</p><p class="fn"><b>Headings:</b> ${o.fonts[0]} &nbsp;·&nbsp; <b>Body:</b> ${o.fonts[1]}</p></div>
+  <h3 class="sub">Buttons &amp; card</h3>
+  <div class="row ui"><div class="btns"><a class="b call" href="${TEL}">${PHONE_SVG}Call ${PHONE}</a><a class="b quote" href="${root}#quote">Get a free quote &rarr;</a></div>
+  <div class="card"><div class="ph"><img src="${root}${k.photo.replace('photos/', 'photos/t/')}" alt=""></div><p class="disp cardh">${k.card[0]}</p><p class="cardp">${k.card[1]}</p></div></div>
+  <p class="nt"><b>Details:</b> ${k.note}</p>
+  <a class="go" href="${o.href.replace(/^\.\.\//, '../').replace(/^([bc])\//, '../options/$1/')}">See it as a website &rarr;</a>
+</section>`;
+  };
+  return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand kits | Imperial Custom Millwork</title><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Hanken+Grotesk:wght@400;700&family=Barlow+Condensed:wght@800;900&family=Barlow:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e6e0;color:#1a1d1b;font:400 17px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:hidden}img{max-width:100%;display:block}p,h2,h3{margin:0}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+header{background:#161917;color:#f3efe7;padding:34px 0 40px}header h1{font:800 clamp(2rem,5vw,3.2rem)/1.05 "Archivo",sans-serif;font-stretch:112%;margin:0}header p{color:#aab0a9;margin-top:10px;max-width:56ch}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem}.jump a:hover{background:#fff;color:#161917}
+.kit{background:var(--bg);color:var(--fg);font-family:var(--body);border-radius:20px;padding:clamp(22px,4vw,48px);margin:28px 0;box-shadow:0 30px 60px -40px rgba(0,0,0,.45);scroll-margin-top:16px}
+.disp{font-family:var(--display);font-weight:var(--dcss);font-stretch:var(--stretch);text-transform:var(--case);letter-spacing:var(--track);line-height:1}
+.k{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mut)}.kh h2{font-size:clamp(2.6rem,7vw,4.6rem);margin:6px 0 12px}
+.words{display:flex;gap:8px;flex-wrap:wrap}.words span{background:var(--brand);color:var(--on-brand);padding:4px 12px;border-radius:var(--radius);font-weight:700;font-size:.88rem}.t{color:var(--mut);margin-top:12px;max-width:60ch}
+.sub{font-family:var(--body);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:34px 0 14px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.lg{border-radius:14px;display:grid;place-items:center;padding:26px;min-height:170px}.lg img{max-height:120px;width:auto}.dk{background:var(--brand)}.lt{background:#fff;border:1px solid rgba(0,0,0,.08)}
+.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.pal div{display:grid;gap:4px;min-width:0}.pal i{display:block;aspect-ratio:1/1.1;border-radius:12px;border:1px solid rgba(0,0,0,.12)}.pal b{font-size:.92rem}.pal small{font-size:.78rem;color:var(--mut);line-height:1.35}
+.type .big{font-size:clamp(2.2rem,5.6vw,4rem)}.type .mid{font-size:clamp(1.5rem,3vw,2.2rem);margin-top:14px;color:var(--brand)}.type .body{margin-top:14px;max-width:60ch}.fn{margin-top:14px;font-size:.9rem;color:var(--mut)}
+.ui{align-items:center;margin-top:0}.btns{display:grid;gap:12px;justify-items:start}
+.b{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:var(--radius);font-weight:700;text-decoration:none;font-family:var(--body);transition:transform .3s cubic-bezier(.34,1.45,.64,1)}.b:hover{transform:translateY(-3px)}.b svg{width:18px;height:18px}
+.call{background:var(--call);color:var(--on-call)}.quote{background:var(--accent);color:var(--on-accent)}
+.card{background:var(--card);border-radius:var(--pr);overflow:hidden}
+.card{box-shadow:0 20px 40px -26px rgba(0,0,0,.5)}.card .ph{aspect-ratio:16/10;overflow:hidden}.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.card:hover img{transform:scale(1.06)}.cardh{font-size:1.5rem;padding:16px 18px 4px}.cardp{padding:0 18px 18px;color:var(--mut);font-size:.95rem}
+#c .card{border:3px solid #0f0f0f}#c .quote{background:#fff;color:#0f0f0f;border:3px solid #0f0f0f}#b .card .ph{border-radius:999px 999px 0 0}
+.nt{margin-top:24px;color:var(--mut)}.go{display:inline-flex;margin-top:18px;min-height:50px;align-items:center;padding:0 22px;border-radius:var(--radius);background:var(--brand);color:var(--on-brand);text-decoration:none;font-weight:700}
+.pick{text-align:center;padding:30px 0 60px}.pick a{display:inline-flex;min-height:54px;align-items:center;padding:0 26px;border-radius:999px;background:#161917;color:#fff;text-decoration:none;font-weight:700;margin:6px}
+.rv{opacity:0;translate:0 30px;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;translate:0 0}
+@media(max-width:760px){.pal{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:1fr}.lg{min-height:140px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
+</style></head><body>
+<header><div class="wrap"><img src="${root}logo-light.png" alt="Imperial Custom Millwork" style="height:60px;margin-bottom:16px"><h1>Brand kits</h1><p>Three looks for Imperial: colours, fonts, buttons and photo style. Pick the one that feels most like you, or mix and match.</p>
+<nav class="jump"><a href="#a">A · Shop Drawing</a><a href="#b">B · Lakeside</a><a href="#c">C · Workshop</a><a href="${root}options/">See them as websites</a></nav></div></header>
+<main class="wrap">${['a', 'b', 'c'].map(kit).join('\n')}
+<div class="pick"><p style="margin-bottom:10px">Text Tommy A, B or C, plus anything you'd change.</p><a href="sms:">Text Tommy your pick</a><a href="${root}options/">Compare the websites</a></div></main>
+<script>(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})})();</script>
+</body></html>`;
+}
+
+module.exports = { page, index, brand };
