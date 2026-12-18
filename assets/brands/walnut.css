@@ -10,3 +10,5 @@ h1, h2, .svc-row .t, .marquee span, .proof b, .big-call b, .steps .n { font-stre
 h1 { line-height: .95; }
 h3, .label { font-stretch: 85%; }
 .hero h1 { max-width: 19ch; }
+:root { --display: "Archivo", "Arial Narrow", Arial, sans-serif; --title-w: 800; --h-w: 800; --h-stretch: 72%; --h-case: uppercase; --h-track: 0; --title-track: 0; }
+:root { --title-m: 9.2vw; --title-t: 5.6vw; }

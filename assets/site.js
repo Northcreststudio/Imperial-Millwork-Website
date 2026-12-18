@@ -551,3 +551,20 @@ if (wiz) (function () {
   if (location.hash === '#quote') openWiz({ src: 'link' });
 })();
 })();
+
+/* ================= Home: show the project someone is about to quote ================= */
+(function () {
+  var img = document.getElementById('next-img'), cap = document.getElementById('next-cap'), box = document.getElementById('starter');
+  if (!img || !box || typeof CATS === 'undefined') return;
+  function show(id) {
+    var c = CATS.filter(function (x) { return x.id === id; })[0];
+    if (!c || !c.cover) return;
+    var src = (document.body.getAttribute('data-root') || '') + c.cover.replace('photos/', 'photos/t/');
+    if (img.getAttribute('src') === src) return;
+    img.style.opacity = '0';
+    setTimeout(function () { img.src = src; img.alt = c.name; cap.textContent = c.name; img.style.opacity = '1'; }, 180);
+  }
+  ['pointerover', 'focusin'].forEach(function (ev) {
+    box.addEventListener(ev, function (e) { var b = e.target.closest('[data-project]'); if (b) show(b.dataset.project); });
+  });
+})();

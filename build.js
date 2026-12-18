@@ -64,6 +64,7 @@ ${preload ? `<link rel="preload" as="image" href="${root}${preload.thumb}" image
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
+<link rel="stylesheet" href="${root}assets/taste/font.css">
 <link rel="stylesheet" href="${root}assets/site.css">${brand && brand.css ? `\n<link rel="stylesheet" href="${brand.fonts}">\n<link rel="stylesheet" href="${root}assets/brands/${brand.css}">` : ''}
 <script>document.documentElement.classList.add('js');</script>
 ${jsonld(ld)}
@@ -91,9 +92,8 @@ function header(root, home) {
     <nav class="main" aria-label="Main">
       <a href="${home ? '#services' : root + 'services/'}">Services</a>
       <a href="${h('work')}">Our Work</a>
-      <a href="${h('process')}">Process</a>
-      <a href="${h('about')}">About</a>
-      <a href="${h('faq')}">FAQ</a>
+      <a href="${h('faq')}">Questions</a>
+      <a href="${h('contact')}">Contact</a>
     </nav>
     <a class="hdr-phone" href="${TEL}">${PHONE_SVG}${PHONE}</a>
     <a class="btn btn-quote" href="${h('contact')}" data-quote data-src="header" data-magnet>Free quote</a>
@@ -133,11 +133,9 @@ function svcList(root, ids) {
   return `<ul class="svc-list" data-stagger data-svc-list>
         ${ids.map((id, i) => { const c = byId[id]; const t = c.cover ? root + c.cover.replace('photos/', 'photos/t/') : '';
           return `<li class="svc-row" data-reveal><a href="${root}services/${c.slug}/" data-preview="${t}">
-          <span class="n">${String(CATS.indexOf(c) + 1).padStart(2, '0')}</span>
           ${t ? `<span class="th"><img src="${t}" alt="" loading="lazy" width="72" height="72"></span>` : '<span class="th none" aria-hidden="true">+</span>'}
           <span class="t">${esc(c.name)}</span>
           <span class="d">${c.text}</span>
-          <span class="go">${ARROW_SVG}</span>
         </a></li>`; }).join('\n        ')}
       </ul>`;
 }
@@ -196,11 +194,13 @@ function homePage(root, brand) {
     .replace(/((?:data-)?srcset)="([^"]*)"/g, (m, k, v) => `${k}="${v.replace(/(^|, )photos\//g, `$1${root}photos/`)}"`)
     .replace('<ul class="svc-list" id="svc-list" data-stagger></ul>', svcList(root, CATS.map((c) => c.id)));
   const lake = photo(PHOTOS.find((p) => p[0] === 'lake-1.jpg'));
-  return head({ root, urlPath: '', preload: lake, brand,
+  return (head({ root, urlPath: '', preload: lake, brand,
     title: 'Imperial Custom Millwork | Custom Millwork, Okanagan BC',
     desc: 'Family-owned finishing carpentry and custom millwork in the Okanagan since 2003. Kitchens, built-ins, wine rooms, ceilings and more. Free quotes.',
     ld: [business(), SITE_URL ? { '@type': 'WebSite', name: 'Imperial Custom Millwork', url: SITE_URL + '/' } : null].filter(Boolean) })
-    + header(root, true) + home + footer(root) + tail(root, true);
+    + header(root, true) + home + footer(root) + tail(root, true))
+    .replace('</head>', `<link rel="stylesheet" href="${root}assets/taste/home.css">\n</head>`)
+    .replace('</body>', `<script src="${root}assets/taste/transition.js" defer></script>\n</body>`);
 }
 write('index.html', homePage(''));
 

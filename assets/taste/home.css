@@ -1,0 +1,461 @@
+/* Home page layout from Taste Skill (showcase opening + story). Colours and fonts come from site.css / brand variables. */
+/* Keep the whole object visible, including its shadow. */
+.ts-showcase {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 1fr 1.7fr .8fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "title work ."
+    "context work action";
+}
+.ts-showcase > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+:where(.ts-showcase :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-showcase > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  align-self: start;
+}
+.ts-showcase > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 5.7vw, 8rem);
+  font-weight: 415;
+  letter-spacing: -0.013em;
+  line-height: 1.05;
+  align-self: end;
+}
+.ts-showcase > .context {
+  grid-area: context;
+  font-size: clamp(1.125rem, 1.56vw, 2rem);
+  max-inline-size: 41ch;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  align-self: start;
+}
+.ts-showcase > .work {
+  grid-area: work;
+  align-self: center;
+}
+.ts-showcase > .action {
+  grid-area: action;
+  justify-self: start;
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
+  align-self: end;
+  justify-self: end;
+  text-align: end;
+}
+.ts-showcase > .work img {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 78svh;
+  margin-inline: auto;
+}
+@media not all and (max-width: 760px) {
+  .ts-showcase > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
+  .ts-showcase > .title { min-inline-size: auto; max-inline-size: min(6em,68vw); overflow-wrap: break-word; }
+}
+@media (max-width: 760px) {
+  .ts-showcase {
+    grid-template-columns: minmax(min-content,1fr) .75fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "work work work"
+      "title title title"
+      "context context context"
+      "action action action";
+    min-block-size: auto;
+    min-block-size: 87svh;
+  }
+  .ts-showcase > .title {
+    font-size: clamp(1.65rem, 12.2vw, 16rem);
+  }
+  .ts-showcase > .action {
+    box-sizing: border-box;
+    min-inline-size: auto;
+    max-inline-size: 100%;
+    justify-self: end;
+    text-align: end;
+    align-self: end;
+  }
+  .ts-showcase > .work img {
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: 57svh;
+    margin-inline: auto;
+  }
+}
+.ts-showcase {
+  font-family: "Figtree", system-ui, sans-serif;
+}
+.ts-showcase > .title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.ts-showcase > .menu {
+  font-weight: 480;
+  letter-spacing: normal;
+}
+.ts-showcase > .menu > :is([rel~=home],[data-ts-home]) {
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+}
+.ts-showcase :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-showcase [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+.ts-showcase > .action > .ts-button {
+  --ts-fill: var(--button-color, var(--mark, var(--ink, #18191c)));
+  --ts-label: var(--button-text, var(--paper, #fff));
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 3.125em;
+  padding: .78em min(1.42em, 24px);
+  appearance: none;
+  border: 0;
+  border-radius: .65em;
+  color: var(--ts-label);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ts-showcase > .action > .ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--ts-fill);
+  border-radius: inherit;
+  box-shadow: inset 0 .11em .08em -.04em rgb(255 255 255 / .38), inset 0 -.16em .1em -.04em rgb(0 0 0 / .24), 0 .13em .24em rgb(0 0 0 / .15);
+}
+.ts-showcase > .action > .ts-button:focus-visible {
+  outline: 2px solid #131416;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ts-showcase > .action > .ts-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-showcase > .action > .ts-button::before {
+    transition: transform 230ms cubic-bezier(.23,1,.32,1), box-shadow 180ms ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-showcase > .action > .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    transform: translateY(-1px);
+    box-shadow: inset 0 .12em .12em -.03em rgb(255 255 255 / .4), inset 0 -.18em .1em -.04em rgb(0 0 0 / .25), 0 .22em .28em rgb(0 0 0 / .18);
+  }
+}
+.ts-showcase > .action > .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+  transition-duration: 90ms;
+  transform: translateY(1px);
+  box-shadow: inset 0 .14em .2em -.04em rgb(0 0 0 / .25), inset 0 -.09em .08em -.04em rgb(255 255 255 / .3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-showcase > .action > .ts-button::before {
+    transition: none !important;
+  }
+}
+@media print {
+  .ts-showcase > .action > .ts-button {
+    color: black;
+    background: none;
+    border: 1px solid;
+  }
+  .ts-showcase > .action > .ts-button::before {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ts-showcase > .action > .ts-button {
+    color: ButtonText;
+    border: 1px solid;
+    background: ButtonFace;
+    padding-inline: 1em;
+  }
+  .ts-showcase > .action > .ts-button::before {
+    display: none;
+  }
+  .ts-showcase > .action > .ts-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .ts-showcase > .action > .ts-button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+.ts-showcase > .action:has(> .ts-button:only-child) {
+  container: ts-action / inline-size;
+  contain-intrinsic-inline-size: min(11rem, 244px);
+  justify-self: stretch;
+  box-sizing: border-box;
+}
+.ts-showcase > .action > .ts-button {
+  font-size: clamp(1rem, min(.95rem + .27vw, 7.15cqi), 1.375rem);
+  font-weight: 590;
+  text-wrap: balance;
+}
+@container ts-action (width < 14rem) {
+  .ts-showcase > .action > .ts-button {
+    --ts-side: clamp(.29em, 12cqi - .8rem, .72em);
+    font-size: 1rem; padding-inline: var(--ts-side);
+  }
+}
+.ts-flow {
+  --side: clamp(1.25rem, 4vw, 6rem);
+  --gap: clamp(1rem, 1.8vw, 2.25rem);
+}
+.ts-flow > * {
+  box-sizing: border-box;
+  display: grid;
+  padding-inline: var(--side);
+  gap: var(--gap);
+  align-items: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+.ts-flow > * > * { min-inline-size: 0; margin: 0; }
+:where(.ts-flow :is(img, svg, video, canvas)) { display: block; max-inline-size: 100%; block-size: auto; object-fit: contain; }
+.ts-flow > * > :is(.context, .second) { max-inline-size: 45ch; line-height: 1.45; }
+.ts-flow > * > .heading {
+  font-size: clamp(1.5rem, 3.2vw, 4rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.ts-flow > * > .heading { grid-area: heading; }
+.ts-flow > * > .context { grid-area: context; }
+.ts-flow > * > .second { grid-area: second; }
+.ts-flow > * > .work { grid-area: work; }
+.ts-flow > * > .other { grid-area: other; }
+.ts-flow > * > .records { grid-area: records; }
+.ts-flow > * > .action { grid-area: action; }
+.ts-flow > .piece-2 {
+  margin-block-start: clamp(3rem, 7vw, 8rem);
+  grid-template-areas: ". heading heading heading . ." ". work work work work work";
+}
+.ts-flow > .piece-3 {
+  margin-block-start: clamp(2rem, 4vw, 5rem);
+  grid-template-areas: "other other work work work work" "context context work work work work";
+}
+.ts-flow > .piece-4 {
+  margin-block-start: clamp(3rem, 7vw, 8rem);
+  grid-template-areas: "work work work . heading heading" "work work work . action action";
+  align-items: start;
+}
+.ts-flow > .piece-5 {
+  margin-block-start: clamp(3rem, 7vw, 8rem);
+  grid-template-areas: "other other . . work work" "second second . . context context";
+}
+.ts-flow > .piece-6 {
+  margin-block-start: clamp(4rem, 11vw, 13rem);
+  grid-template-areas: ". . heading heading heading ." ". . context context context .";
+}
+.ts-flow > .piece-7 {
+  margin-block-start: clamp(2rem, 4vw, 5rem);
+  grid-template-areas: "records records records . heading heading";
+  align-items: start;
+}
+.ts-flow > .piece-8 {
+  margin-block-start: clamp(4rem, 11vw, 13rem);
+  grid-template-areas: "context context context . work work" "action action action . work work";
+}
+@media (width > 760px) {
+  .ts-flow > .piece-3 > .other { align-self: end; }
+  .ts-flow > .piece-3 > .context { align-self: start; }
+  .ts-flow > .piece-4 > .heading { align-self: end; }
+  .ts-flow > .piece-4 > .action { align-self: start; }
+  .ts-flow > .piece-8 > .context { align-self: end; }
+  .ts-flow > .piece-8 > .action { align-self: start; }
+}
+@media (max-width: 760px) {
+  .ts-flow > .piece-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: ". heading heading heading" "work work work work"; }
+  .ts-flow > .piece-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "work work work work" "other other other ." "context context context context"; }
+  .ts-flow > .piece-4 { grid-template-columns: repeat(1, minmax(0, 1fr)); grid-template-areas: "heading" "work" "action"; }
+  .ts-flow > .piece-5 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "work work work ." "context context context ." ". other other other" ". second second second"; }
+  .ts-flow > .piece-6 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "heading heading heading heading" "context context context ."; }
+  .ts-flow > .piece-7 { grid-template-columns: repeat(1, minmax(0, 1fr)); grid-template-areas: "heading" "records"; }
+  .ts-flow > .piece-8 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "work work ." "context context context" "action action action"; }
+}
+[data-taste-shift="reveal"] {
+  /* Use the actual image width divided by its height. */
+  --shift-ratio: 1.5;
+  container-type: inline-size;
+  --shift-origin: 63% 22%;
+}
+[data-taste-shift="reveal"] .ts-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  inline-size: min(100%, 82svh * var(--shift-ratio));
+  aspect-ratio: var(--shift-ratio);
+  margin-inline: auto;
+}
+[data-taste-shift="reveal"] .ts-scene > * {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: var(--shift-origin);
+}
+[data-taste-shift="reveal"] .ts-scene :is(img, video, svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+[data-taste-shift="reveal"][data-running]::after {
+  content: "";
+  display: block;
+  block-size: clamp(16svh, 100cqi / var(--shift-ratio), 52svh);
+}
+[data-taste-shift="reveal"][data-running] .ts-scene {
+  position: sticky;
+  inset-block-start: calc((100svh - min(100cqi / var(--shift-ratio), 82svh)) / 2);
+}
+[data-taste-shift="reveal"] .ts-top {
+  overflow: clip;
+  transform: var(--shift-top, none);
+  clip-path: var(--shift-mask, none);
+}
+
+/* ---------- Imperial theme on the Taste Skill layout ---------- */
+.ts-showcase { background: var(--ink); color: var(--on-ink); padding-block-start: calc(var(--hdr-h) + 56px); }
+.ts-showcase > .title { font-family: var(--display); font-weight: var(--title-w, 400); font-stretch: var(--h-stretch, 100%); text-transform: var(--h-case, none); letter-spacing: var(--title-track, -0.015em); color: var(--on-ink); }
+@media not all and (max-width: 760px) {
+  .ts-showcase { grid-template-columns: 1.3fr 1.45fr .75fr; }
+  .ts-showcase > .title { max-inline-size: none; font-size: clamp(2.2rem, 3.7vw, 5.2rem); }
+}
+.ts-showcase > .context { color: var(--on-ink-mut); }
+.ts-showcase > .work { margin: 0; }
+.ts-showcase > .work img { border-radius: 0; box-shadow: 0 50px 90px -40px rgb(0 0 0 / .85), 0 18px 30px -18px rgb(0 0 0 / .6); }
+.ts-showcase > .work figcaption { margin-top: 14px; font-size: .9rem; color: var(--on-ink-mut); text-align: center; }
+.ts-showcase > .action { display: grid; gap: 14px; justify-items: end; }
+.ts-showcase > .action > .ts-button { --button-color: var(--lake); --button-text: #fff; }
+.ts-showcase > .action .alt { color: var(--on-ink); font-weight: 700; text-underline-offset: .25em; }
+.ts-showcase > .action .alt:hover { color: var(--tape); }
+@media (max-width: 760px) {
+  .ts-showcase { padding-block-start: calc(var(--hdr-h) + 20px); }
+  .ts-showcase > .action { justify-items: stretch; text-align: center; }
+  .ts-showcase > .action > .ts-button { inline-size: 100%; }
+}
+
+.ts-flow { background: var(--paper); padding-block-end: clamp(4rem, 9vw, 9rem); }
+.ts-flow figure { margin: 0; }
+.ts-flow figure img { border-radius: 8px; inline-size: 100%; }
+.ts-flow figcaption, .ts-flow .context, .ts-flow .second { color: var(--mut); }
+.ts-flow figcaption { margin-top: 10px; font-size: .92rem; }
+.ts-flow .heading, .ts-flow h2 { font-family: var(--display); font-weight: var(--h-w, 600); font-stretch: var(--h-stretch, 100%); text-transform: var(--h-case, none); letter-spacing: var(--h-track, -0.015em); color: var(--fg); margin: 0; }
+.ts-flow > * > .context { font-size: 1.08rem; }
+
+/* Clue: whole kitchen photo opens onto the fridge detail */
+.piece-3 .ts-top img { transform: scale(2.3); transform-origin: var(--zoom-at, 58% 48%); }
+.piece-3 .ts-scene { border-radius: 8px; }
+.piece-3 > .other { max-inline-size: 260px; }
+
+/* Try: gallery beside the heading */
+.piece-4 .chips { margin-bottom: 16px; }
+.piece-4 .action { display: grid; gap: 14px; justify-items: start; }
+.piece-4 .action p { color: var(--mut); margin: 0; }
+.piece-4 .more { margin: 18px 0 0; text-align: left; }
+
+/* Limit: where we work, then short answers */
+.ts-flow > .piece-6 { grid-template-areas: ". . heading heading heading ." ". . context context context ." ". . faq faq faq ."; }
+.piece-6 > .faq { grid-area: faq; }
+.piece-6 .note { grid-column: 3 / span 3; }
+@media (max-width: 760px) { .ts-flow > .piece-6 { grid-template-areas: "heading heading heading heading" "context context context ." "faq faq faq faq"; } .piece-6 .note { grid-column: 1 / -1; } }
+
+/* Choice: services list with the heading outside */
+.ts-flow > .piece-7 { grid-template-areas: "records records records records heading heading"; }
+@media (max-width: 760px) { .ts-flow > .piece-7 { grid-template-areas: "heading" "records"; } }
+.piece-7 .svc-list { margin: 0; }
+
+/* Next: chosen project beside the last step */
+.piece-8 > .context { max-inline-size: none; display: grid; gap: 16px; }
+.piece-8 .plain-steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--fg); }
+.piece-8 > .action { display: grid; gap: 14px; justify-items: start; }
+.piece-8 > .action > .ts-button { --ts-fill: var(--lake); --ts-label: #fff; font-size: 1.2rem; }
+.piece-8 .starter-grid { inline-size: 100%; }
+.piece-8 .fine { color: var(--mut); font-size: .92rem; margin: 0; }
+.piece-8 > .work img { aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .35s; }
+
+/* .ts-button outside the opening (same look as the generated button) */
+.piece-8 > .action > .ts-button { display: inline-block; position: relative; isolation: isolate; min-block-size: 3.125em; padding: .78em 1.42em; border-radius: .65em; color: var(--ts-label); text-decoration: none; font-weight: 590; line-height: 1.28; }
+.piece-8 > .action > .ts-button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ts-fill); border-radius: inherit; box-shadow: inset 0 .11em .08em -.04em rgb(255 255 255 / .38), inset 0 -.16em .1em -.04em rgb(0 0 0 / .24), 0 .13em .24em rgb(0 0 0 / .15); }
+
+/* Type lines up with the photo's top and bottom edges */
+@media (min-width: 1101px) {
+  .ts-showcase > .title { align-self: start; }
+  .ts-showcase > .context { align-self: end; padding-block-end: 2.2rem; }
+}
+/* Tablet: title across the top, photo and action below */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ts-showcase { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto auto; grid-template-areas: "title title" "work context" "work action"; }
+  .ts-showcase > .title { font-size: var(--title-t, 6.4vw); align-self: end; }
+  .ts-showcase > .context, .ts-showcase > .action { align-self: start; }
+  .ts-showcase > .action { justify-items: start; justify-self: start; text-align: start; }
+}
+/* Phone: action right under the headline so the call bar never covers it */
+@media (max-width: 760px) {
+  .ts-showcase { grid-template-areas: "work work work" "title title title" "action action action" "context context context"; min-block-size: auto; }
+  .ts-showcase > h1.title { font-size: var(--title-m, 10.8vw); }
+}
+/* The header sits on the dark opening */
+.has-hero header.site:not(.solid) { background: var(--ink); }
+
+/* How a project works: three facts in reading order */
+.ts-flow > .steps-row { margin-block-start: clamp(3rem, 7vw, 8rem); grid-template-areas: "heading heading list list list list"; align-items: start; }
+.steps-row > .heading { grid-area: heading; font-size: clamp(1.5rem, 3.2vw, 4rem); line-height: 1.05; }
+.steps-row > ol { grid-area: list; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.steps-row li { display: grid; gap: 6px; border-top: 2px solid var(--fg); padding-top: 14px; }
+.steps-row li b { font-family: var(--display); font-size: 1.25rem; font-weight: var(--h-w, 600); font-stretch: var(--h-stretch, 100%); text-transform: var(--h-case, none); }
+.steps-row li span { color: var(--mut); }
+@media (max-width: 760px) { .ts-flow > .steps-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "list"; } .steps-row > ol { grid-template-columns: minmax(0, 1fr); } }
+.piece-8 > .action > .ts-button { background: var(--ts-fill); }
