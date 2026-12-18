@@ -42,7 +42,7 @@ function business() {
 }
 const jsonld = (graph) => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) + '</script>';
 
-function head({ root, title, desc, urlPath, preload, ld }) {
+function head({ root, title, desc, urlPath, preload, ld, brand }) {
   return `<!doctype html>
 <html lang="en-CA">
 <head>
@@ -57,20 +57,20 @@ ${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${urlPath}">\n<meta proper
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 ${SITE_URL && preload ? `<meta property="og:image" content="${SITE_URL}/${preload.full}">` : ''}
-<meta name="theme-color" content="#161917">
+<meta name="theme-color" content="${brand ? brand.ink : '#161917'}">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${root}logo-dark.png">
 ${preload ? `<link rel="preload" as="image" href="${root}${preload.thumb}" imagesrcset="${root}${preload.thumb} 640w, ${root}${preload.full} 1206w" imagesizes="100vw" fetchpriority="high">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${root}assets/site.css">
+<link rel="stylesheet" href="${root}assets/site.css">${brand && brand.css ? `\n<link rel="stylesheet" href="${brand.fonts}">\n<link rel="stylesheet" href="${root}assets/brands/${brand.css}">` : ''}
 <script>document.documentElement.classList.add('js');</script>
 ${jsonld(ld)}
 </head>
 <body class="has-hero" data-root="${root}">
 <a class="skip" href="#main">Skip to content</a>
-${PREVIEW ? '<div class="preview">Website preview for <b>Imperial Custom Millwork Ltd.</b></div>' : ''}
+${brand ? brand.banner : PREVIEW ? '<div class="preview">Website preview for <b>Imperial Custom Millwork Ltd.</b></div>' : ''}
 `.replace(/\n{2,}/g, '\n');
 }
 
@@ -190,17 +190,19 @@ function write(rel, html) {
 }
 
 /* ---------------- Home ---------------- */
-{
-  const root = '';
+function homePage(root, brand) {
   const home = fs.readFileSync(path.join(__dirname, 'src/home.html'), 'utf8')
+    .replace(/(src|data-src|href)="(photos\/|logo-|services\/|assets\/)/g, `$1="${root}$2`)
+    .replace(/((?:data-)?srcset)="([^"]*)"/g, (m, k, v) => `${k}="${v.replace(/(^|, )photos\//g, `$1${root}photos/`)}"`)
     .replace('<ul class="svc-list" id="svc-list" data-stagger></ul>', svcList(root, CATS.map((c) => c.id)));
   const lake = photo(PHOTOS.find((p) => p[0] === 'lake-1.jpg'));
-  write('index.html', head({ root, urlPath: '', preload: lake,
+  return head({ root, urlPath: '', preload: lake, brand,
     title: 'Imperial Custom Millwork | Custom Millwork, Okanagan BC',
     desc: 'Family-owned finishing carpentry and custom millwork in the Okanagan since 2003. Kitchens, built-ins, wine rooms, ceilings and more. Free quotes.',
     ld: [business(), SITE_URL ? { '@type': 'WebSite', name: 'Imperial Custom Millwork', url: SITE_URL + '/' } : null].filter(Boolean) })
-    + header(root, true) + home + footer(root) + tail(root, true));
+    + header(root, true) + home + footer(root) + tail(root, true);
 }
+write('index.html', homePage(''));
 
 /* ---------------- Services hub ---------------- */
 {
@@ -357,9 +359,10 @@ for (const c of CATS) {
 fs.copyFileSync(path.join(__dirname, 'src/data.js'), path.join(__dirname, 'assets/data.js'));
 console.log('wrote assets/data.js');
 
-/* ---------------- Design options for the client ---------------- */
+/* ---------------- Brand options for the client (all on the Option A layout) ---------------- */
 const OPT = require('./src/options.js');
-write('options/b/index.html', OPT.page('b'));
-write('options/c/index.html', OPT.page('c'));
+for (const b of OPT.BRANDS.filter((x) => x.css)) {
+  write(`options/${b.id}/index.html`, homePage('../../', { ...b, banner: OPT.banner(b, '../../') }));
+}
 write('options/index.html', OPT.index());
 write('brand/index.html', OPT.brand());

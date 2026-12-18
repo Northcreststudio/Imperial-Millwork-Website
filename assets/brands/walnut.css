@@ -1,0 +1,12 @@
+/* Brand option 3: Walnut. Same layout as the main site; colours taken from the wood, tall condensed headings. */
+:root {
+  --ink: #1b1410; --ink-2: #261c16; --ink-line: #3d2f26; --on-ink: #f4ece0; --on-ink-mut: #b9a995;
+  --paper: #efe7da; --card: #fbf6ee; --fg: #1d1612; --mut: #64574c; --line: #dbcdb8;
+  --oak: #d8b98a; --oak-2: #eadcc4; --walnut: #8a5332;
+  --lake: #2f5d46; --lake-2: #386d53;
+  --tape: #a9592f; --tape-2: #b8653a; --on-tape: #fff;
+}
+h1, h2, .svc-row .t, .marquee span, .proof b, .big-call b, .steps .n { font-stretch: 72%; text-transform: uppercase; letter-spacing: 0; }
+h1 { line-height: .95; }
+h3, .label { font-stretch: 85%; }
+.hero h1 { max-width: 19ch; }

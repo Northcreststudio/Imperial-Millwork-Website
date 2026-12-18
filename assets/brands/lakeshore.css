@@ -1,0 +1,10 @@
+/* Brand option 2: Lakeshore. Same layout as the main site; colours taken from the lake photos. */
+:root {
+  --ink: #11222a; --ink-2: #182d36; --ink-line: #2c4450; --on-ink: #eef1ee; --on-ink-mut: #a3b2b6;
+  --paper: #f2f0ea; --card: #fbfaf6; --fg: #14212a; --mut: #56636a; --line: #d8d8d0;
+  --oak: #d2b78c; --oak-2: #e6d8bf; --walnut: #7a5131;
+  --lake: #2b6c8a; --lake-2: #347c9c;
+  --tape: #e2b04a; --tape-2: #ebbf62; --on-tape: #1c1405;
+  --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+}
+h1, h2 { letter-spacing: -.025em; }
