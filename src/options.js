@@ -8,10 +8,10 @@ const PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const BRANDS = [
   {
     id: 'shop', n: 1, name: 'Shop Drawing', path: '', ink: '#161917',
-    tag: 'Shop black and warm paper, with tape-measure orange for quotes and lake green for calls. Wide, solid headings.',
+    tag: 'Shop black and warm paper, with tape-measure orange for quotes and lake green for calls. Clean, light headings.',
     from: 'Taken from the shop: tape measures, pencil lines and white oak.',
-    display: "'Archivo', sans-serif", dcss: 'font-weight:800;font-stretch:115%;letter-spacing:-.015em',
-    fontNames: ['Archivo, wide', 'Atkinson Hyperlegible Next'],
+    display: "'Figtree', sans-serif", dcss: 'font-weight:400;letter-spacing:-.015em',
+    fontNames: ['Figtree', 'Atkinson Hyperlegible Next'],
     swatches: [['Shop black', '#161917', 'Header, dark sections'], ['Paper', '#f3eee4', 'Page background'], ['White oak', '#d6be96', 'Lines, details'], ['Walnut', '#6a4128', 'Small labels'], ['Lake green', '#1e5f57', 'Call button'], ['Tape orange', '#ee6b2f', 'Quote button']],
     call: ['#1e5f57', '#fff'], quote: ['#ee6b2f', '#170b05'], bg: '#f3eee4', fg: '#161917', card: '#fffcf6', mut: '#5b605a',
     photo: 'photos/t/kitchen-3.jpg', cardH: 'Kitchens &amp; cabinetry',
@@ -66,6 +66,7 @@ function brand() {
 </section>`;
   return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brand options | Imperial Custom Millwork</title><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="${root}assets/taste/font.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap">
 <style>
