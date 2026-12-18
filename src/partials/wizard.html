@@ -1,0 +1,84 @@
+<dialog class="wiz" id="wiz" aria-labelledby="wiz-kicker">
+  <form id="wiz-form" name="quote" novalidate>
+    <div class="wiz-top">
+      <div class="meta">
+        <p class="kicker" id="wiz-kicker">Free quote</p>
+        <p class="count" id="wiz-count" aria-live="polite">Step 1 of 4</p>
+      </div>
+      <button class="wiz-x" type="button" id="wiz-x" aria-label="Close quote form">&times;</button>
+      <div class="wiz-bar"><i id="wiz-bar"></i></div>
+    </div>
+    <div class="wiz-body" id="wiz-body">
+      <fieldset class="wstep" data-step="0">
+        <legend>What are you looking to build?</legend>
+        <div class="opts" id="w-projects"></div>
+      </fieldset>
+
+      <fieldset class="wstep" data-step="1" hidden>
+        <legend>Tell us about the job</legend>
+        <p class="sub-q" id="q-kind">Is it a new build or a renovation?</p>
+        <div class="opts rows" role="radiogroup" aria-labelledby="q-kind">
+          <label class="opt"><input type="radio" name="kind" value="New build"><span class="opt-in">New build<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
+          <label class="opt"><input type="radio" name="kind" value="Renovation"><span class="opt-in">Renovation<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
+        </div>
+        <p class="sub-q" id="q-when">When would you like to start?</p>
+        <div class="opts rows" role="radiogroup" aria-labelledby="q-when">
+          <label class="opt"><input type="radio" name="when" value="As soon as possible"><span class="opt-in">As soon as possible<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
+          <label class="opt"><input type="radio" name="when" value="In 1 to 3 months"><span class="opt-in">In 1 to 3 months<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
+          <label class="opt"><input type="radio" name="when" value="In 3 to 6 months"><span class="opt-in">In 3 to 6 months<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
+          <label class="opt"><input type="radio" name="when" value="Just planning"><span class="opt-in">Just planning<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="wstep" data-step="2" hidden>
+        <legend>What do you have in mind?</legend>
+        <p class="hint">A few lines is plenty: the room, rough size, style or finish you like. Photos of the space help too, and you can email them to <a href="mailto:imperialfinishingltd@hotmail.com" style="overflow-wrap:anywhere">imperialfinishingltd@hotmail.com</a>.</p>
+        <label class="field"><span>Project details <span class="opt-l">(optional)</span></span>
+          <textarea name="details" id="w-details" placeholder="e.g. White-oak vanity for the main bathroom, about 6 ft wide, with a linen tower"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset class="wstep" data-step="3" hidden>
+        <legend>Where should we reach you?</legend>
+        <div class="two">
+          <label class="field">Name
+            <input name="name" id="w-name" autocomplete="name" required aria-describedby="e-name">
+            <span class="err" id="e-name"></span>
+          </label>
+          <label class="field">Phone
+            <input name="phone" id="w-phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone">
+            <span class="err" id="e-phone"></span>
+          </label>
+        </div>
+        <label class="field"><span>Email <span class="opt-l">(optional)</span></span>
+          <input name="email" id="w-email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email">
+          <span class="err" id="e-email"></span>
+        </label>
+        <label class="field"><span>Town <span class="opt-l">(optional)</span></span>
+          <input name="town" autocomplete="address-level2">
+        </label>
+        <p class="sub-q" id="q-how">Best way to reach you?</p>
+        <div class="opts rows" role="radiogroup" aria-labelledby="q-how" style="grid-template-columns:repeat(3,1fr)">
+          <label class="opt"><input type="radio" name="contact_by" value="Call" checked><span class="opt-in">Call</span></label>
+          <label class="opt"><input type="radio" name="contact_by" value="Text"><span class="opt-in">Text</span></label>
+          <label class="opt"><input type="radio" name="contact_by" value="Email"><span class="opt-in">Email</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="wstep done" data-step="4" hidden>
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2 id="done-h">Thanks! Request received</h2>
+        <p>We'll get back to you to talk about your project and set up a design meeting.</p>
+        <p class="note">Preview note: in the live site this request goes straight to Imperial Custom Millwork's inbox.</p>
+        <a class="btn btn-call" href="tel:+14038605069"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-phone"/></svg>Want to talk sooner? Call now</a>
+      </fieldset>
+    </div>
+    <div class="wiz-foot" id="wiz-foot">
+      <div class="wiz-nav">
+        <button class="btn back" type="button" id="wiz-back" hidden>&larr; Back</button>
+        <button class="btn btn-primary next" type="submit" id="wiz-next">Next <span class="arrow" aria-hidden="true">&rarr;</span></button>
+      </div>
+      <p class="wiz-call">Rather talk it through? <a href="tel:+14038605069"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-phone"/></svg>Call 403-860-5069</a></p>
+    </div>
+  </form>
+</dialog>

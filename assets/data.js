@@ -1,0 +1,66 @@
+// Shared data: used by build.js (Node) and copied to assets/data.js for the browser.
+// To add a photo: see README.md. Only caption what the client confirmed they built.
+var CATS = [
+  { id: 'kitchens', slug: 'custom-kitchens-cabinetry', name: 'Kitchens & cabinetry', short: 'Kitchens', cover: 'photos/kitchen-3.jpg',
+    text: 'Custom kitchens and cabinetry built for your layout, from shaker doors to fluted white-oak panels on integrated appliances.' },
+  { id: 'vanities', slug: 'bathroom-vanities', name: 'Vanities', short: 'Vanities', cover: 'photos/vanity-1.jpg',
+    text: 'Bathroom vanities and linen towers made to fit the room, with the storage and finish you want.' },
+  { id: 'wine', slug: 'wine-rooms', name: 'Wine rooms', short: 'Wine rooms', cover: 'photos/wine-1.jpg',
+    text: 'Wine rooms, bars and display walls, from glass-front cellars to cubbies and open bottle racks.' },
+  { id: 'ceilings', slug: 'ceilings-beams', name: 'Ceiling details & beams', short: 'Ceilings & beams', cover: 'photos/beams-2.jpg',
+    text: 'Architectural ceiling details, plank ceilings, timber trusses and beams that set the tone for the whole room.' },
+  { id: 'walls', slug: 'feature-walls-panelling', name: 'Feature walls & panelling', short: 'Feature walls', cover: 'photos/stairs-1.jpg',
+    text: 'Panelled walls, stairwell panelling and feature walls with clean lines and tight joints.' },
+  { id: 'entertainment', slug: 'media-walls-entertainment', name: 'Entertainment areas', short: 'Entertainment', cover: 'photos/entertainment-1.jpg',
+    text: 'Media walls, shelving and fireplace surrounds, including cabinets with hidden pop-up TVs.' },
+  { id: 'furniture', slug: 'built-in-beds-custom-furniture', name: 'Custom furniture & built-in beds', short: 'Furniture & beds', cover: 'photos/stairs-3.jpg',
+    text: 'Bunk beds, under-stair beds, window benches and one-of-a-kind furniture built for the space.' },
+  { id: 'closets', slug: 'closets-mudrooms', name: 'Custom closets & storage', short: 'Closets', cover: 'photos/closet-2.jpg',
+    text: 'Walk-in closets, wardrobes, mudroom lockers and wall-to-wall storage.' },
+  { id: 'offices', slug: 'home-offices', name: 'Offices', short: 'Offices', cover: 'photos/office-1.jpg',
+    text: 'Home offices with built-in desks, upper cabinets, shelving and panelled walls.' },
+  { id: 'sports', slug: 'sports-rooms', name: 'Sports rooms', short: null, cover: null,
+    text: 'Sports rooms and games rooms with custom storage, display and seating. Ask us about your space.' }
+];
+
+// [filename, categoryId, caption, featured?]. A '../' prefix means the file sits in the site root.
+var PHOTOS = [
+  ['lake-1.jpg', 'entertainment', 'Fluted cabinet with a hidden pop-up TV', 1],
+  ['ceiling-1.jpg', 'ceilings', 'Curved plank ceiling over a lakeside great room', 1],
+  ['kitchen-3.jpg', 'kitchens', 'Fluted white-oak panels on an integrated fridge', 1],
+  ['wine-1.jpg', 'wine', 'Glass wine room with a plank feature wall', 1],
+  ['stairs-3.jpg', 'furniture', 'Built-in bed and tall cabinet under the stairs', 1],
+  ['beams-2.jpg', 'ceilings', 'Timber truss with black steel brackets', 1],
+  ['vanity-1.jpg', 'vanities', 'White-oak double vanity with linen towers', 1],
+  ['entertainment-1.jpg', 'entertainment', 'Slat feature wall, fireplace surround and lit shelving', 1],
+  ['office-1.jpg', 'offices', 'Three-desk office wall with upper cabinets', 1],
+  ['bench-1.jpg', 'furniture', 'Window bench with a fluted oak base', 1],
+  ['stairs-1.jpg', 'walls', 'Panelled stairwell walls', 1],
+  ['closet-2.jpg', 'closets', 'Mudroom lockers in black and oak', 1],
+  ['../kitchen.jpg', 'kitchens', 'Shaker kitchen with tall pantry cabinets and a walnut island'],
+  ['../island.jpg', 'kitchens', 'Kitchen island detail'],
+  ['../pantry.jpg', 'kitchens', 'Pantry cabinetry'],
+  ['../range.jpg', 'kitchens', 'Range wall cabinetry'],
+  ['wine-2.jpg', 'wine', 'Wine wall with walnut cubbies and a bar counter'],
+  ['wine-4.jpg', 'wine', 'Wine room behind steel-framed glass doors'],
+  ['entertainment-2.jpg', 'entertainment', 'Lit floating shelves on steel posts over cabinets'],
+  ['ceiling-2.jpg', 'ceilings', 'Plank ceiling with a dark beam'],
+  ['ceiling-3.jpg', 'ceilings', 'Vaulted whitewashed plank ceiling in a primary bedroom'],
+  ['ceiling-4.jpg', 'ceilings', 'Whitewashed plank ceiling above a lake view'],
+  ['ceiling-6.jpg', 'ceilings', 'Plank ceiling and beam over the living room'],
+  ['ceiling-7.jpg', 'ceilings', 'Plank ceiling in a lakeside bedroom'],
+  ['ceiling-5.jpg', 'ceilings', 'Flat white-oak plank ceiling'],
+  ['beams-3.jpg', 'ceilings', 'Stained beams on a vaulted ceiling'],
+  ['beams-1.jpg', 'ceilings', 'Beams on a vaulted ceiling'],
+  ['feature-wall-1.jpg', 'walls', 'Panelled wall with brass sconces'],
+  ['stairs-2.jpg', 'furniture', 'Two built-in beds under the stairs'],
+  ['bunks-3.jpg', 'furniture', 'Bunk beds with a white-oak ladder'],
+  ['bunks-2.jpg', 'furniture', 'Bunk room with a wall of wardrobes'],
+  ['closet-1.jpg', 'closets', 'Flat-panel wardrobe wall'],
+  ['closet-3.jpg', 'closets', 'Hallway wall of shaker cabinets'],
+  ['closet-4.jpg', 'closets', 'Walk-in closet with a dresser and hanging space'],
+  ['office-2.jpg', 'offices', 'Built-in desk and drawers under a sloped ceiling'],
+  ['office-3.jpg', 'offices', 'Panelled office with an oak cabinet']
+];
+
+if (typeof module !== 'undefined') module.exports = { CATS: CATS, PHOTOS: PHOTOS };
