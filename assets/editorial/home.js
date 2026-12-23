@@ -71,18 +71,20 @@
   var svcList = $('#ed-svc');
   if (svcList && peekBox) svcList.addEventListener('pointerleave', function () { peekBox.classList.remove('on'); });
 
-  /* ---------- Sideways project strip ---------- */
-  // Height = 100svh (CSS, stable when the phone toolbar hides) + the strip's overflow.
-  // Only re-measured when the width changes, so the page never jumps mid-scroll.
-  var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar'), black = $('.ed-work-black');
-  // Browsers with scroll-driven CSS animations move the strip themselves, in step with the scroll
-  // (no JavaScript lag, smooth on iPhone and iPad). A touch device without them gets a plain swipe strip.
-  // Safari (all iPhone/iPad browsers) is left out of the CSS path: its scroll timelines did not run this strip.
-  var UA = navigator.userAgent;
-  var APPLE = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) || (/Safari/.test(UA) && !/Chrome|Chromium|Edg|OPR/.test(UA));
-  var SDA = !APPLE && !!(window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a'));
+  /* ---------- Sideways project strip ----------
+     The section is 100svh + the strip's overflow tall (CSS; svh does not change when a phone's
+     toolbar hides). Its inner panel sticks to the screen while the page scrolls through it, and
+     the strip slides left by the same distance.
+     Preferred: a CSS scroll timeline. The browser's compositor moves the strip in the same frame
+     as the scroll, so it cannot lag or shake (Chrome, Edge, Safari 26+). The script checks that the
+     animation really moves; if a browser claims support but does not move it, or has none, the
+     script drives the strip instead, eased every frame so uneven touch scrolling stays smooth. */
+  var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar');
+  var TOUCH = !FINE;
+  var CAN_SDA = !!(window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: contain 0% contain 100%'));
   var pinned = !!(work && strip && !REDUCED);
-  var jsDrive = pinned && !SDA;
+  var mode = pinned ? (CAN_SDA ? 'css' : 'js') : 'off';   // 'css' | 'js' | 'off'
+  var verified = false, misses = 0;
   var dist = 0, lastW = 0;
   function size(force) {
     if (!pinned) return;
@@ -91,9 +93,24 @@
     dist = Math.max(0, strip.scrollWidth - strip.clientWidth);
     work.style.setProperty('--dist', dist + 'px');
   }
+  function progress() { return dist ? Math.min(1, Math.max(0, -work.getBoundingClientRect().top / dist)) : 0; }
+  function useJs() {
+    mode = 'js';
+    work.classList.remove('sda');
+    tgt.p = cur.p = progress();
+    paintStrip();
+  }
+  // Runs on scroll in 'css' mode until the animation has been seen in the right place once.
+  function verify() {
+    var p = progress();
+    if (p < 0.15 || p > 0.9) return;
+    var x = new DOMMatrix(getComputedStyle(strip).transform).m41;
+    if (Math.abs(x + p * dist) < Math.max(40, dist * 0.08)) { verified = true; return; }
+    if (++misses >= 3) useJs();
+  }
   if (work && strip) {
     work.classList.toggle('pinned', pinned);
-    work.classList.toggle('sda', pinned && SDA);
+    work.classList.toggle('sda', mode === 'css');
     $$('.ed-card', strip).forEach(function (c) {
       c.addEventListener('click', function () { if (window.imwOpenPhoto) window.imwOpenPhoto(+c.dataset.photo); });
       // keyboard: bring a focused card into view by scrolling the page
@@ -101,7 +118,7 @@
         if (!pinned) return;
         var target = c.offsetLeft - strip.clientWidth / 2 + c.offsetWidth / 2;
         var p = Math.min(1, Math.max(0, target / (dist || 1)));
-        window.scrollTo(0, work.getBoundingClientRect().top + window.scrollY + p * dist);
+        window.scrollTo({ top: work.getBoundingClientRect().top + window.scrollY + p * dist, behavior: 'instant' });
       });
     });
     window.addEventListener('resize', size);
@@ -110,17 +127,20 @@
   }
 
   /* ---------- Motion loop ----------
-     Scroll only sets targets. One frame loop eases each moving picture toward its target,
-     so motion stays smooth even when scroll events arrive unevenly (touch momentum).
-     Phones and tablets skip the photo parallax and hero drift: steadier pictures. */
-  var TOUCH = !FINE;
+     Scroll events only read positions and set targets; one frame loop writes the transforms,
+     easing toward the targets. Phones and tablets skip the photo parallax and hero drift. */
   var par = TOUCH ? [] : $$('[data-ed-parallax]'), drift = TOUCH ? null : $('[data-ed-drift]');
   var cur = { p: 0, d: 0 }, tgt = { p: 0, d: 0 }, parCur = par.map(function () { return 0; }), parTgt = parCur.slice();
   var running = false, first = true;
+  function paintStrip() {
+    strip.style.transform = 'translate3d(' + (-cur.p * dist).toFixed(2) + 'px,0,0)';
+    if (bar) bar.style.transform = 'scaleX(' + cur.p.toFixed(4) + ')';
+  }
   function measure() {
     var vh = window.innerHeight;
     if (!REDUCED) check();
-    if (jsDrive) tgt.p = dist ? Math.min(1, Math.max(0, -work.getBoundingClientRect().top / dist)) : 0;
+    if (mode === 'css' && !verified) verify();
+    if (mode === 'js') tgt.p = progress();
     if (REDUCED) return;
     tgt.d = Math.min(window.scrollY, vh * 1.2);
     par.forEach(function (el, i) {
@@ -132,14 +152,10 @@
   function ease(c, t, k, eps) { var d = t - c; return Math.abs(d) < eps ? t : c + d * k; }
   function frame() {
     var moving = false;
-    if (jsDrive) {
-      var np = ease(cur.p, tgt.p, TOUCH ? 1 : 0.14, 0.2 / (dist || 1));
-      if (np !== cur.p || first) {
-        cur.p = np; if (np !== tgt.p) moving = true;
-        strip.style.transform = 'translate3d(' + (-cur.p * dist).toFixed(2) + 'px,0,0)';
-        if (bar) bar.style.transform = 'scaleX(' + cur.p.toFixed(4) + ')';
-        if (black) black.style.transform = 'translate3d(' + (-cur.p * 18).toFixed(2) + '%,0,0)';
-      }
+    if (mode === 'js') {
+      // touch eases a little harder so the strip keeps up with a flick without stepping
+      var np = ease(cur.p, tgt.p, TOUCH ? 0.22 : 0.14, 0.15 / (dist || 1));
+      if (np !== cur.p || first) { cur.p = np; if (np !== tgt.p) moving = true; paintStrip(); }
     }
     if (drift) {
       var nd = ease(cur.d, tgt.d, 0.16, 0.2);
@@ -158,12 +174,7 @@
     first = false;
     if (moving) requestAnimationFrame(frame); else running = false;
   }
-  // Touch: apply the strip position inside the scroll event itself, so it never trails the finger.
-  function kick() {
-    measure();
-    if (TOUCH && !running) { frame(); return; }
-    if (!running) { running = true; requestAnimationFrame(frame); }
-  }
+  function kick() { measure(); if (!running) { running = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', kick);
   measure(); cur.p = tgt.p; cur.d = tgt.d; parCur = parTgt.slice();

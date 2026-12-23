@@ -19,8 +19,7 @@
 .ed section { position: relative; }
 
 /* ---------- Header on this page: small, airy, logo on a plain block ---------- */
-.ed-page header.site .brand { background: var(--ink); padding: 8px 12px; margin-left: calc(var(--gl) * -1); }
-.ed-page nav.main a { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
+@media (min-width: 1081px) { .ed-page nav.main a { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; } }
 
 /* ---------- Letter reveals ---------- */
 .ed-js [data-letters] .ew { display: inline-block; white-space: nowrap; }
@@ -91,7 +90,7 @@
 .ed-work-pin { position: relative; overflow: hidden; padding: clamp(60px, 8vw, 110px) 0 50px; }
 .ed-work.pinned { height: calc(100svh + var(--dist, 0px)); }
 .ed-work.pinned .ed-work-pin { position: sticky; top: 0; height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-block: 70px 40px; }
-.ed-work-black { position: absolute; top: 0; bottom: 0; right: 0; width: 28%; background: var(--ink); will-change: transform; }
+.ed-work-black { position: absolute; top: 0; bottom: 0; right: 0; width: 28%; background: var(--ink); }
 .ed-work h2 { position: relative; padding-left: var(--ed-pad); margin-bottom: clamp(18px, 3vh, 36px); }
 .ed-strip { position: relative; display: flex; gap: clamp(18px, 2.4vw, 34px); padding: 0 var(--ed-pad); will-change: transform; }
 .ed-work:not(.pinned) .ed-strip { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
@@ -105,18 +104,18 @@
 .ed-card:hover .ed-card-img img, .ed-card:focus-visible .ed-card-img img { transform: scale(1.12); }
 .ed-card-t { display: block; font-size: .86rem; text-transform: uppercase; letter-spacing: .08em; padding-top: 12px; line-height: 1.35; max-width: 30ch; }
 .ed-card-n { display: block; font-size: clamp(1.8rem, 2.6vw, 2.5rem); padding-bottom: 10px; }
+.ed-card-t, .ed-card-n { width: fit-content; max-width: 100%; box-sizing: border-box; background: var(--white); padding-inline: 10px; margin-inline: -10px; position: relative; } /* white label: readable over the dark block too */
+.ed-card-t { padding-block: 8px 2px; margin-top: 4px; }
 .ed-card:focus-visible { outline: 2px solid var(--tape); outline-offset: 6px; }
 .ed-work-bar { position: relative; margin: 26px var(--ed-pad) 0; height: 1px; background: var(--line); max-width: 360px; }
 .ed-work-bar i { position: absolute; inset: 0; background: var(--fg); transform-origin: left; transform: scaleX(0); }
 .ed-work:not(.pinned) .ed-work-bar, .ed-work:not(.pinned) .ed-work-black { display: none; }
 /* Scroll-driven version: runs in the browser's compositor, tied 1:1 to the scroll position */
-.ed-work.sda { view-timeline-name: --ed-work; }
+.ed-work.sda { view-timeline-name: --ed-work; view-timeline-inset: 0px; }  /* inset 0: ignore the page's scroll-padding (header offset), so progress = page scrolled / --dist */
 .ed-work.sda .ed-strip { animation: ed-strip linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
 .ed-work.sda .ed-work-bar i { animation: ed-bar linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
-.ed-work.sda .ed-work-black { animation: ed-black linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
 @keyframes ed-strip { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(var(--dist, 0px) * -1), 0, 0); } }
 @keyframes ed-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes ed-black { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-18%, 0, 0); } }
 
 /* ---------- Browse by room (filterable gallery) ---------- */
 .ed-all { padding: clamp(70px, 9vw, 120px) var(--ed-pad); }
@@ -175,7 +174,7 @@
 @media (max-width: 760px) {
   .ed-hero { min-height: 0; grid-template-columns: var(--gl) 1fr var(--gr); grid-template-rows: minmax(68svh, auto) auto; }
   .ed-hero-media { grid-row: 1; }
-  .ed-title { grid-column: 2; font-size: clamp(2.3rem, 11.5vw, 3.6rem); margin-bottom: 84px; }
+  .ed-title { grid-column: 2; font-size: clamp(2.3rem, 11.5vw, 3.6rem); margin: calc(var(--hdr-h) + 28px) 0 84px; }
   .ed-block { grid-column: 2 / 4; grid-row: 1; min-height: 54px; }
   .ed-intro { grid-row: 2; grid-template-columns: 1fr; gap: 12px; box-shadow: none; padding: 26px var(--gr) 10px var(--gl); }
   .ed-story { grid-template-columns: 1fr; padding-top: 30px; }
