@@ -82,7 +82,10 @@
   var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar');
   var TOUCH = !FINE;
   var CAN_SDA = !!(window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: contain 0% contain 100%'));
-  var pinned = !!(work && strip && !REDUCED);
+  // Phones and tablets (touch): no scroll-linked motion at all. The strip is a native sideways
+  // swipe, which Safari scrolls on its own thread like any page, so it cannot lag or shake.
+  var pinned = !!(work && strip && !REDUCED && FINE);
+  var swipe = !!(work && strip && !pinned);
   var mode = pinned ? (CAN_SDA ? 'css' : 'js') : 'off';   // 'css' | 'js' | 'off'
   var verified = false, misses = 0;
   var dist = 0, lastW = 0;
@@ -111,6 +114,15 @@
   if (work && strip) {
     work.classList.toggle('pinned', pinned);
     work.classList.toggle('sda', mode === 'css');
+    work.classList.toggle('swipe', swipe);
+    if (swipe) {
+      // progress line follows the swipe; cards slide in once when the section first appears
+      var max = 0, queued = false;
+      var paintBar = function () { queued = false; max = strip.scrollWidth - strip.clientWidth; if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, strip.scrollLeft / max) : 1).toFixed(4) + ')'; };
+      strip.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(paintBar); } work.classList.add('swiped'); }, { passive: true });
+      paintBar();
+      if (!REDUCED) fades.push(work); else work.classList.add('in');
+    }
     $$('.ed-card', strip).forEach(function (c) {
       c.addEventListener('click', function () { if (window.imwOpenPhoto) window.imwOpenPhoto(+c.dataset.photo); });
       // keyboard: bring a focused card into view by scrolling the page

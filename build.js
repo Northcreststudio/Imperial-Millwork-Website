@@ -203,7 +203,7 @@ function edStrip(root) {
     const f = p[0].replace(/^\.\.\//, '');
     const src = p[0].startsWith('../') ? root + f : root + 'photos/t/' + p[0];
     return `<button type="button" class="ed-card" data-photo="${i}" aria-label="View photo: ${esc(p[2])}">
-          <span class="ed-card-img"><img src="${src}" alt="" loading="lazy" width="640" height="640"></span>
+          <span class="ed-card-img"><img src="${src}" alt="" loading="lazy" decoding="async" width="640" height="640"></span>
           <span class="ed-card-t">${esc(p[2])}</span><span class="ed-card-n">${String(n + 1).padStart(2, '0')}</span>
         </button>`;
   }).join('\n        ');

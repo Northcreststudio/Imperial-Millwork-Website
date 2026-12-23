@@ -109,7 +109,17 @@
 .ed-card:focus-visible { outline: 2px solid var(--tape); outline-offset: 6px; }
 .ed-work-bar { position: relative; margin: 26px var(--ed-pad) 0; height: 1px; background: var(--line); max-width: 360px; }
 .ed-work-bar i { position: absolute; inset: 0; background: var(--fg); transform-origin: left; transform: scaleX(0); }
-.ed-work:not(.pinned) .ed-work-bar, .ed-work:not(.pinned) .ed-work-black { display: none; }
+.ed-work:not(.pinned):not(.swipe) .ed-work-bar, .ed-work:not(.pinned):not(.swipe) .ed-work-black { display: none; }
+/* Touch screens: native sideways swipe (no scroll-linked motion) */
+.ed-work.swipe .ed-strip { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gl, var(--ed-pad)); overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 6px; will-change: auto; }
+.ed-work.swipe .ed-strip::-webkit-scrollbar { display: none; }
+.ed-work.swipe .ed-strip::after { content: ""; flex: none; width: 1px; }
+.ed-work.swipe .ed-card { scroll-snap-align: start; }
+.ed-work.swipe .ed-card { opacity: 0; transform: translate3d(70px, 0, 0); transition: opacity .7s var(--ed-ease), transform 1s var(--ed-ease); }
+.ed-work.swipe .ed-card:nth-child(2) { transition-delay: .1s; } .ed-work.swipe .ed-card:nth-child(3) { transition-delay: .2s; } .ed-work.swipe .ed-card:nth-child(n+4) { transition-delay: .3s; }
+.ed-work.swipe.in .ed-card { opacity: 1; transform: none; }
+.ed-work.swipe .ed-work-bar::after { content: "Swipe"; position: absolute; right: 0; top: -1.6em; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; transition: opacity .4s; }
+.ed-work.swipe.swiped .ed-work-bar::after { opacity: 0; }
 /* Scroll-driven version: runs in the browser's compositor, tied 1:1 to the scroll position */
 .ed-work.sda { view-timeline-name: --ed-work; view-timeline-inset: 0px; }  /* inset 0: ignore the page's scroll-padding (header offset), so progress = page scrolled / --dist */
 .ed-work.sda .ed-strip { animation: ed-strip linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
