@@ -21,6 +21,32 @@ document.addEventListener('click', function (e) {
   if (a) track('call_click', { location: (a.closest('[id]') || {}).id || 'page' });
 });
 
+/* ================= Menu (phones and tablets) ================= */
+(function () {
+  var btn = $('.hdr-menu'), menu = $('#mnav'); if (!btn || !menu) return;
+  var timer;
+  function set(open) {
+    clearTimeout(timer);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { menu.classList.add('open'); }); });
+      setTimeout(function () { var f = $('a', menu); if (f) f.focus({ preventScroll: true }); }, 350);
+    } else {
+      menu.classList.remove('open');
+      timer = setTimeout(function () { menu.hidden = true; }, 650);
+    }
+  }
+  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a, button')) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080 && !menu.hidden) set(false); });
+})();
+
 /* ================= Data ================= */
 var photos = PHOTOS.map(function (p) {
   var file = p[0].replace('../', '');
@@ -489,8 +515,11 @@ if (wiz) (function () {
     }
     if (start >= DONE) start = 0;
     wizOpen = true; if (hdr) hdr.classList.remove('hide'); updateDock();
+    if (!wiz.open) {
+      try { if (wiz.showModal) wiz.showModal(); else wiz.setAttribute('open', ''); }
+      catch (err) { wiz.setAttribute('open', ''); }
+    }
     document.documentElement.classList.add('locked');
-    if (wiz.showModal) wiz.showModal(); else wiz.setAttribute('open', '');
     go(start, 1);
     track('quote_open', { source: opts.src || 'unknown', project: opts.project || '' });
   }

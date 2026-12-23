@@ -98,9 +98,23 @@ function header(root, home) {
     <a class="hdr-phone" href="${TEL}">${PHONE_SVG}${PHONE}</a>
     <a class="btn btn-quote" href="${h('contact')}" data-quote data-src="header" data-magnet>Free quote</a>
     <a class="hdr-call" href="${TEL}" aria-label="Call ${PHONE}">${PHONE_SVG}Call</a>
+    <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
   <div class="progress" id="progress"></div>
 </header>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Menu">
+    <a href="${home ? '#services' : root + 'services/'}" style="--i:0">Services</a>
+    <a href="${h('work')}" style="--i:1">Our Work</a>
+    <a href="${h('faq')}" style="--i:2">Questions</a>
+    <a href="${h('contact')}" style="--i:3">Contact</a>
+  </nav>
+  <div class="mnav-act" style="--i:4">
+    <a class="mnav-call" href="${TEL}">${PHONE_SVG}Call ${PHONE}</a>
+    <button class="mnav-quote" type="button" data-quote data-src="menu">Free quote</button>
+    <a class="mnav-mail" href="mailto:${EMAIL}">${EMAIL}</a>
+  </div>
+</div>
 `;
 }
 

@@ -77,8 +77,11 @@
   var work = $('.ed-work'), strip = $('#ed-strip'), bar = $('#ed-bar'), black = $('.ed-work-black');
   // Browsers with scroll-driven CSS animations move the strip themselves, in step with the scroll
   // (no JavaScript lag, smooth on iPhone and iPad). A touch device without them gets a plain swipe strip.
-  var SDA = !!(window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a'));
-  var pinned = !!(work && strip && !REDUCED && (SDA || FINE));
+  // Safari (all iPhone/iPad browsers) is left out of the CSS path: its scroll timelines did not run this strip.
+  var UA = navigator.userAgent;
+  var APPLE = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) || (/Safari/.test(UA) && !/Chrome|Chromium|Edg|OPR/.test(UA));
+  var SDA = !APPLE && !!(window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a'));
+  var pinned = !!(work && strip && !REDUCED);
   var jsDrive = pinned && !SDA;
   var dist = 0, lastW = 0;
   function size(force) {
@@ -130,7 +133,7 @@
   function frame() {
     var moving = false;
     if (jsDrive) {
-      var np = ease(cur.p, tgt.p, TOUCH ? 0.3 : 0.14, 0.2 / (dist || 1));
+      var np = ease(cur.p, tgt.p, TOUCH ? 1 : 0.14, 0.2 / (dist || 1));
       if (np !== cur.p || first) {
         cur.p = np; if (np !== tgt.p) moving = true;
         strip.style.transform = 'translate3d(' + (-cur.p * dist).toFixed(2) + 'px,0,0)';
@@ -155,7 +158,12 @@
     first = false;
     if (moving) requestAnimationFrame(frame); else running = false;
   }
-  function kick() { measure(); if (!running) { running = true; requestAnimationFrame(frame); } }
+  // Touch: apply the strip position inside the scroll event itself, so it never trails the finger.
+  function kick() {
+    measure();
+    if (TOUCH && !running) { frame(); return; }
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', kick);
   measure(); cur.p = tgt.p; cur.d = tgt.d; parCur = parTgt.slice();

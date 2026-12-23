@@ -108,7 +108,7 @@
 .ed-card:focus-visible { outline: 2px solid var(--tape); outline-offset: 6px; }
 .ed-work-bar { position: relative; margin: 26px var(--ed-pad) 0; height: 1px; background: var(--line); max-width: 360px; }
 .ed-work-bar i { position: absolute; inset: 0; background: var(--fg); transform-origin: left; transform: scaleX(0); }
-.ed-work:not(.pinned) .ed-work-bar { display: none; }
+.ed-work:not(.pinned) .ed-work-bar, .ed-work:not(.pinned) .ed-work-black { display: none; }
 /* Scroll-driven version: runs in the browser's compositor, tied 1:1 to the scroll position */
 .ed-work.sda { view-timeline-name: --ed-work; }
 .ed-work.sda .ed-strip { animation: ed-strip linear both; animation-timeline: --ed-work; animation-range: contain 0% contain 100%; }
